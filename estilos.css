@@ -35,7 +35,7 @@
 
 * { box-sizing: border-box; }
 
-html { background: var(--fondo); }
+html { background: var(--fondo); scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -61,7 +61,7 @@ h1, h2, h3 { font-family: var(--fuente-titulos); line-height: 1.25; }
   background-color: #0b3b5c;
   background-image:
     linear-gradient(90deg, rgba(5, 28, 48, 0.82) 0%, rgba(5, 28, 48, 0.5) 45%, rgba(5, 28, 48, 0) 78%),
-    url("portada.svg?v=4");
+    url("portada.svg?v=7");
   background-size: cover, cover;
   background-position: center, right bottom;
   background-repeat: no-repeat;
@@ -174,7 +174,7 @@ button {
   border-radius: 10px;
   padding: 0.45rem 1rem;
   min-height: 2.6rem;
-  transition: background 0.15s, color 0.15s, transform 0.05s;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
 }
 button:hover { background: var(--oceano-claro); }
 button:active { transform: translateY(1px); }
@@ -333,7 +333,7 @@ button.enlace:hover { background: none; color: var(--oceano-oscuro); }
     padding: 1.4rem 0.9rem 3.2rem;
     background-image:
       linear-gradient(180deg, rgba(5, 28, 48, 0.86) 0%, rgba(5, 28, 48, 0.55) 42%, rgba(5, 28, 48, 0) 68%),
-      url("portada.svg?v=4");
+      url("portada.svg?v=7");
     background-position: center, 68% bottom;
   }
   .barra-compacta { min-height: 260px; background-position: center, 68% bottom; }
@@ -351,6 +351,66 @@ button.enlace:hover { background: none; color: var(--oceano-oscuro); }
   .navegacion-mes strong { font-size: 1.05rem; }
 }
 
+/* Animaciones y transiciones: suaves y cortas. Se apagan solas si el sistema pide "reducir movimiento". */
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aparecer-sube { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes baja { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes sale { to { opacity: 0; transform: translateX(26px); } }
+@keyframes olas-borde {
+  from { -webkit-mask-position: 0 bottom; mask-position: 0 bottom; }
+  to { -webkit-mask-position: 80px bottom; mask-position: 80px bottom; }
+}
+
+/* Al abrir una página y en la cabecera */
+body { animation: aparecer 0.4s ease-out; }
+.barra::after { animation: olas-borde 8s linear infinite; }
+.barra-interior > * { animation: baja 0.55s ease-out both; }
+.barra-interior > *:nth-child(2) { animation-delay: 0.12s; }
+
+/* Pestañas y paneles que se abren */
+.panel-pestana:not([hidden]) { animation: aparecer-sube 0.32s ease-out; }
+.panel:not([hidden]) { animation: baja 0.28s ease-out; }
+
+/* Tarjetas: se elevan un poco al pasar el ratón */
+section { transition: box-shadow 0.25s ease; }
+section:hover { box-shadow: 0 2px 4px rgba(11, 46, 74, 0.1), 0 14px 30px rgba(11, 46, 74, 0.12); }
+
+/* Aparecen al llegar con el scroll (la clase la pone comun.js; si no hay JavaScript, no se esconde nada) */
+.revelar { opacity: 0; transform: translateY(14px); }
+.revelar.visible { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.25s ease; }
+
+/* Tablas: las filas entran una tras otra */
+tbody tr { animation: aparecer-sube 0.35s ease-out both; }
+tbody tr:nth-child(2) { animation-delay: 0.04s; }
+tbody tr:nth-child(3) { animation-delay: 0.08s; }
+tbody tr:nth-child(4) { animation-delay: 0.12s; }
+tbody tr:nth-child(5) { animation-delay: 0.16s; }
+tbody tr:nth-child(6) { animation-delay: 0.2s; }
+tbody tr:nth-child(7) { animation-delay: 0.24s; }
+tbody tr:nth-child(8) { animation-delay: 0.28s; }
+tbody tr:nth-child(n+9) { animation-delay: 0.32s; }
+tbody tr { transition: background 0.15s ease; }
+
+/* Calendario */
+.calendario-rejilla { animation: aparecer 0.3s ease-out; }
+.calendario-dia { transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; }
+.calendario-dia:not(.vacio):hover { border-color: var(--turquesa); box-shadow: 0 2px 8px rgba(11, 46, 74, 0.14); }
+.calendario-sesion { transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease; }
+.calendario-sesion:hover:not(:disabled) { transform: translateY(-1px) scale(1.03); box-shadow: 0 3px 8px rgba(11, 46, 74, 0.22); filter: none; }
+
+/* Botones: se levantan un poco al pasar el ratón y se hunden al pulsar */
+button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(11, 46, 74, 0.18); }
+button:active:not(:disabled) { transform: translateY(0) scale(0.98); box-shadow: none; }
+button.enlace:hover:not(:disabled), .aviso-cerrar:hover:not(:disabled), .pestana.activa:hover:not(:disabled) { transform: none; box-shadow: none; }
+
+/* Campos */
+input, select { transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+input:focus, select:focus { border-color: var(--oceano); box-shadow: 0 0 0 3px rgba(20, 163, 184, 0.28); }
+
+/* Los avisos se van deslizándose */
+.aviso.saliendo { animation: sale 0.22s ease-in forwards; }
+
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }
 }

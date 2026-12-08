@@ -35,7 +35,14 @@ async function cerrarSesion() {
   location.replace('index.html');
 }
 
-// Aviso emergente arriba a la derecha: se cierra solo (los errores tardan más)
+// Quita un aviso deslizándolo hacia fuera (la animación dura 0,22 s)
+function quitarAviso(aviso) {
+  if (aviso.classList.contains('saliendo')) return;
+  aviso.classList.add('saliendo');
+  setTimeout(() => aviso.remove(), 220);
+}
+
+// Aviso emergente abajo a la derecha: se cierra solo (los errores tardan más)
 function avisar(texto, esError) {
   let zona = document.getElementById('avisos');
   if (!zona) {
@@ -49,13 +56,33 @@ function avisar(texto, esError) {
   aviso.className = 'aviso ' + (esError ? 'aviso-error' : 'aviso-ok');
   const mensaje = document.createElement('span');
   mensaje.textContent = texto; // textContent evita que se cuele HTML en la página
-  const cerrar = crearBoton('×', () => aviso.remove());
+  const cerrar = crearBoton('×', () => quitarAviso(aviso));
   cerrar.className = 'aviso-cerrar';
   cerrar.setAttribute('aria-label', 'Cerrar aviso');
   aviso.append(mensaje, cerrar);
   zona.appendChild(aviso);
-  setTimeout(() => aviso.remove(), esError ? 9000 : 5000);
+  setTimeout(() => quitarAviso(aviso), esError ? 9000 : 5000);
 }
+
+// Las tarjetas aparecen suavemente cuando llegan a la pantalla al hacer scroll.
+// La clase "revelar" (que las esconde un instante) solo la pone este código: si algo fallara,
+// nada queda escondido. No se usa si el sistema pide "reducir movimiento".
+function iniciarRevelado() {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const observador = new IntersectionObserver((entradas) => {
+    for (const entrada of entradas) {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('visible');
+        observador.unobserve(entrada.target);
+      }
+    }
+  }, { threshold: 0.08 });
+  for (const bloque of document.querySelectorAll('.contenedor > section:not(.panel-pestana), .columnas > section')) {
+    bloque.classList.add('revelar');
+    observador.observe(bloque);
+  }
+}
+iniciarRevelado();
 
 // Los mensajes de lo que acaba de pasar salen como aviso emergente.
 // Con fijo = true (por ejemplo "Todavía no hay sesiones") se quedan escritos en su sitio.
