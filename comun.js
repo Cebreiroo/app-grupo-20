@@ -35,10 +35,39 @@ async function cerrarSesion() {
   location.replace('index.html');
 }
 
-function mostrarMensaje(id, texto, esError) {
+// Aviso emergente arriba a la derecha: se cierra solo (los errores tardan más)
+function avisar(texto, esError) {
+  let zona = document.getElementById('avisos');
+  if (!zona) {
+    zona = document.createElement('div');
+    zona.id = 'avisos';
+    zona.setAttribute('role', 'status');
+    zona.setAttribute('aria-live', 'polite');
+    document.body.appendChild(zona);
+  }
+  const aviso = document.createElement('div');
+  aviso.className = 'aviso ' + (esError ? 'aviso-error' : 'aviso-ok');
+  const mensaje = document.createElement('span');
+  mensaje.textContent = texto; // textContent evita que se cuele HTML en la página
+  const cerrar = crearBoton('×', () => aviso.remove());
+  cerrar.className = 'aviso-cerrar';
+  cerrar.setAttribute('aria-label', 'Cerrar aviso');
+  aviso.append(mensaje, cerrar);
+  zona.appendChild(aviso);
+  setTimeout(() => aviso.remove(), esError ? 9000 : 5000);
+}
+
+// Los mensajes de lo que acaba de pasar salen como aviso emergente.
+// Con fijo = true (por ejemplo "Todavía no hay sesiones") se quedan escritos en su sitio.
+function mostrarMensaje(id, texto, esError, fijo = false) {
   const elemento = document.getElementById(id);
-  elemento.textContent = texto;
-  elemento.className = 'mensaje ' + (esError ? 'error' : 'ok');
+  if (fijo || texto === '') {
+    elemento.textContent = texto;
+    elemento.className = 'mensaje ' + (esError ? 'error' : 'ok');
+    return;
+  }
+  elemento.textContent = '';
+  avisar(texto, esError);
 }
 
 // Vacía un desplegable y le pone una opción por cada elemento
@@ -68,21 +97,57 @@ function textoPieza(pieza) {
   return pieza.tipo_material + (pieza.medida && pieza.medida !== 'unica' ? ' ' + pieza.medida : '');
 }
 
-function textoSesion(sesion) {
-  return sesion.fecha + ' ' + sesion.hora_inicio.slice(0, 5) + ' ' + sesion.playa;
+// "2026-12-11" -> "vie 11 dic"
+function formatoFecha(fecha) {
+  return new Date(fecha + 'T00:00:00').toLocaleDateString('es-ES',
+    { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
 }
 
-// Crea un botón que ejecuta una acción al pulsarlo
-function crearBoton(texto, accion) {
+function textoSesion(sesion) {
+  return formatoFecha(sesion.fecha) + ' · ' + sesion.hora_inicio.slice(0, 5) + ' · ' + sesion.playa;
+}
+
+// Crea un botón que ejecuta una acción al pulsarlo. "variante" puede ser 'peligro' (rojo).
+function crearBoton(texto, accion, variante) {
   const boton = document.createElement('button');
   boton.type = 'button';
   boton.textContent = texto;
+  if (variante) boton.className = variante;
   boton.addEventListener('click', accion);
   return boton;
+}
+
+// Etiqueta de color con el nivel de una sesión o de un alumno
+const NOMBRES_NIVEL = { iniciacion: 'Iniciación', medio: 'Medio', avanzado: 'Avanzado' };
+
+function crearInsigniaNivel(nivel) {
+  const insignia = document.createElement('span');
+  insignia.className = 'insignia' + (nivel ? ' nivel-' + nivel : '');
+  insignia.textContent = NOMBRES_NIVEL[nivel] ?? '-';
+  return insignia;
 }
 
 // Quita el texto vacío de un campo opcional: la base de datos guarda null
 function textoOpcional(valor) {
   const limpio = valor.trim();
   return limpio === '' ? null : limpio;
+}
+
+// Pestañas: cada botón .pestana (data-pestana="x") muestra el panel con id "pestana-x"
+function iniciarPestanas() {
+  const botones = [...document.querySelectorAll('.pestana')];
+  function mostrar(nombre) {
+    for (const boton of botones) {
+      const activa = boton.dataset.pestana === nombre;
+      boton.classList.toggle('activa', activa);
+      boton.setAttribute('aria-selected', String(activa));
+    }
+    for (const panel of document.querySelectorAll('.panel-pestana')) {
+      panel.hidden = panel.id !== 'pestana-' + nombre;
+    }
+  }
+  for (const boton of botones) {
+    boton.addEventListener('click', () => mostrar(boton.dataset.pestana));
+  }
+  if (botones.length > 0) mostrar(botones[0].dataset.pestana);
 }

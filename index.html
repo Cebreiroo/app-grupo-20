@@ -3,65 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Sesiones de surf - Grupo 20</title>
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
   <header class="barra">
-    <h1>Sesiones de surf</h1>
-    <p>Grupo 20: horarios, playas y niveles de las sesiones.</p>
+    <div class="barra-interior">
+      <div>
+        <h1>🏄 Sesiones de surf</h1>
+        <p>Horarios, playas y niveles. Apúntate a tu próxima ola.</p>
+      </div>
+    </div>
   </header>
 
-  <!-- PARTE 1: lista de sesiones (la puede ver cualquiera) -->
-  <section>
-    <h2>Próximas sesiones</h2>
-    <div class="filtros">
-      <label>Nivel
-        <select id="filtro-nivel">
-          <option value="">Todos</option>
-          <option value="iniciacion">Iniciación</option>
-          <option value="medio">Medio</option>
-          <option value="avanzado">Avanzado</option>
-        </select>
-      </label>
-      <label>Playa <input type="text" id="filtro-playa" placeholder="Parte del nombre"></label>
-      <label>Fecha <input type="date" id="filtro-fecha"></label>
-      <button type="button" id="btn-limpiar-filtros">Quitar filtros</button>
-    </div>
-    <div class="tabla-scroll">
-      <table>
-        <thead>
-          <tr><th>Fecha</th><th>Hora</th><th>Playa</th><th>Nivel</th><th>Duración</th></tr>
-        </thead>
-        <tbody id="lista"></tbody>
-      </table>
-    </div>
-    <p id="mensaje-lista" class="mensaje"></p>
-  </section>
+  <main class="contenedor">
+    <!-- PARTE 1: lista de sesiones (la puede ver cualquiera) -->
+    <section>
+      <h2>Próximas sesiones</h2>
+      <div class="filtros">
+        <label>Nivel
+          <select id="filtro-nivel">
+            <option value="">Todos</option>
+            <option value="iniciacion">Iniciación</option>
+            <option value="medio">Medio</option>
+            <option value="avanzado">Avanzado</option>
+          </select>
+        </label>
+        <label>Playa <input type="text" id="filtro-playa" placeholder="Parte del nombre"></label>
+        <label>Fecha <input type="date" id="filtro-fecha"></label>
+        <button type="button" id="btn-limpiar-filtros">Quitar filtros</button>
+      </div>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>Hora</th><th>Playa</th><th>Nivel</th><th>Duración</th></tr>
+          </thead>
+          <tbody id="lista">
+            <tr><td class="vacio" colspan="5">Cargando sesiones…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="mensaje-lista" class="mensaje"></p>
+    </section>
 
-  <!-- PARTE 2: iniciar sesión -->
-  <section>
-    <h2>Iniciar sesión</h2>
-    <p>Alumnos y monitores entran aquí. Verás la página que te corresponde.</p>
-    <form id="form-login">
-      <label>Correo <input type="email" id="correo" required autocomplete="username"></label>
-      <label>Contraseña <input type="password" id="clave" required autocomplete="current-password"></label>
-      <button type="submit">Entrar</button>
-    </form>
-    <p id="mensaje-login" class="mensaje"></p>
-  </section>
+    <div class="columnas">
+      <!-- PARTE 2: iniciar sesión -->
+      <section>
+        <h2>Iniciar sesión</h2>
+        <p class="ayuda">Alumnos y monitores entran aquí. Verás la página que te corresponde.</p>
+        <form id="form-login">
+          <label>Correo <input type="email" id="correo" required autocomplete="username"></label>
+          <label>Contraseña <input type="password" id="clave" required autocomplete="current-password"></label>
+          <button type="submit">Entrar</button>
+        </form>
+        <p id="mensaje-login" class="mensaje"></p>
+      </section>
 
-  <!-- PARTE 3: registro de alumnos -->
-  <section>
-    <h2>Soy alumno y no tengo cuenta</h2>
-    <p>Crea tu cuenta con tu correo y confírmalo desde el mensaje que te enviaremos. Las cuentas de monitor las crea el grupo.</p>
-    <form id="form-registro">
-      <label>Correo <input type="email" id="registro-correo" required autocomplete="email"></label>
-      <label>Contraseña (mínimo 8 caracteres) <input type="password" id="registro-clave" required minlength="8" autocomplete="new-password"></label>
-      <button type="submit">Crear cuenta</button>
-    </form>
-    <p id="mensaje-registro" class="mensaje"></p>
-  </section>
+      <!-- PARTE 3: registro de alumnos -->
+      <section>
+        <h2>Soy alumno y no tengo cuenta</h2>
+        <p class="ayuda">Crea tu cuenta con tu correo y confírmalo desde el mensaje que te enviaremos. Las cuentas de monitor las crea el grupo.</p>
+        <form id="form-registro">
+          <label>Correo <input type="email" id="registro-correo" required autocomplete="email"></label>
+          <label>Contraseña (mínimo 8 caracteres) <input type="password" id="registro-clave" required minlength="8" autocomplete="new-password"></label>
+          <button type="submit">Crear cuenta</button>
+        </form>
+        <p id="mensaje-registro" class="mensaje"></p>
+      </section>
+    </div>
+  </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
   <script src="comun.js"></script>

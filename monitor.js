@@ -11,6 +11,7 @@ async function iniciar() {
   if (!usuario) return;
   document.getElementById('usuario').textContent = usuario.email;
   document.getElementById('btn-salir').addEventListener('click', cerrarSesion);
+  iniciarPestanas();
   await cargarFicha();
 }
 
@@ -58,11 +59,12 @@ async function cargarSesiones() {
     .order('fecha')
     .order('hora_inicio');
   if (error) {
-    mostrarMensaje('mensaje-lista', 'No se pudieron cargar las sesiones: ' + error.message, true);
+    document.getElementById('lista').replaceChildren();
+    mostrarMensaje('mensaje-lista', 'No se pudieron cargar las sesiones: ' + error.message, true, true);
     return;
   }
   sesiones = data;
-  mostrarMensaje('mensaje-lista', sesiones.length === 0 ? 'Todavía no hay sesiones.' : '', false);
+  mostrarMensaje('mensaje-lista', sesiones.length === 0 ? 'Todavía no hay sesiones.' : '', false, true);
   pintarSesiones();
   rellenarSelector('almacen-sesion', sesiones.map((s) => ({ valor: s.id_sesion, texto: textoSesion(s) })));
   await cargarMovimientos();
@@ -78,13 +80,22 @@ function pintarSesiones() {
   for (const sesion of sesiones) {
     const inscritos = sesion.inscripcion[0].count;
     const libres = Math.max(0, ALUMNOS_POR_MONITOR * sesion.imparte.length - inscritos);
-    const nombres = sesion.imparte.map((i) => i.monitor.nombre).join(', ') || 'ninguno';
+    // Una sesión sin monitor se destaca: mientras no tenga uno, ningún alumno puede apuntarse
+    let monitores = sesion.imparte.map((i) => i.monitor.nombre).join(', ');
+    if (monitores === '') {
+      monitores = document.createElement('span');
+      monitores.className = 'insignia nivel-medio';
+      monitores.textContent = 'Sin monitor';
+    }
 
     const fila = document.createElement('tr');
-    for (const texto of [sesion.fecha, sesion.hora_inicio.slice(0, 5), sesion.playa,
-      sesion.nivel ?? '-', sesion.duracion + ' min', nombres, inscritos + ' inscritos · ' + libres + ' libres']) {
+    for (const contenido of [formatoFecha(sesion.fecha), sesion.hora_inicio.slice(0, 5), sesion.playa,
+      crearInsigniaNivel(sesion.nivel), sesion.duracion + ' min', monitores,
+      inscritos + ' inscritos · ' + libres + ' libres']) {
       const celda = document.createElement('td');
-      celda.textContent = texto; // textContent evita que se cuele HTML en la página
+      celda.append(contenido); // append con texto no interpreta HTML: es seguro
+      // Las columnas de monitores y de alumnos pueden partirse en varias líneas
+      if (contenido === monitores || String(contenido).endsWith('libres')) celda.className = 'col-monitores';
       fila.appendChild(celda);
     }
 
@@ -94,7 +105,7 @@ function pintarSesiones() {
       ? crearBoton('Dejar de darla', () => dejarDeDarla(sesion))
       : crearBoton('Apuntarme', () => apuntarme(sesion)));
     acciones.appendChild(crearBoton('Alumnos', () => mostrarAlumnos(sesion)));
-    acciones.appendChild(crearBoton('Eliminar', () => eliminarSesion(sesion)));
+    acciones.appendChild(crearBoton('Eliminar', () => eliminarSesion(sesion), 'peligro'));
     fila.appendChild(acciones);
     lista.appendChild(fila);
   }
@@ -168,7 +179,7 @@ async function mostrarAlumnos(sesion) {
     const elemento = document.createElement('li');
     elemento.textContent = inscripcion.alumno.nombre + ' (' + inscripcion.alumno.dni + ')' +
       (material ? ' · material: ' + material : '') + ' ';
-    elemento.appendChild(crearBoton('Quitar inscripción', () => quitarInscripcion(sesion, inscripcion.alumno)));
+    elemento.appendChild(crearBoton('Quitar inscripción', () => quitarInscripcion(sesion, inscripcion.alumno), 'peligro'));
     lista.appendChild(elemento);
   }
   document.getElementById('detalle-sesion').hidden = false;
@@ -270,7 +281,7 @@ async function cargarMovimientos() {
     }
     const celdaBoton = document.createElement('td');
     if (m.dni_monitor === miMonitor.dni_monitor) {
-      celdaBoton.appendChild(crearBoton('Borrar', () => borrarMovimiento(m.id_movimiento)));
+      celdaBoton.appendChild(crearBoton('Borrar', () => borrarMovimiento(m.id_movimiento), 'peligro'));
     }
     fila.appendChild(celdaBoton);
     cuerpo.appendChild(fila);
