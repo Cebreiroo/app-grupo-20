@@ -48,7 +48,7 @@ El modelo entidad-relación original está en `docs/modelo-er.png`. Nombres en e
 ## Cuenta, privacidad y mantenimiento (migración `006_cuenta_y_sesiones.sql`)
 - **Recuperar la contraseña:** `index.html` envía el correo de Supabase (`resetPasswordForEmail`) y el enlace lleva a `restablecer.html`. En Supabase, en Authentication → URL Configuration, hay que añadir a **Redirect URLs** `https://cebreiroo.github.io/app-grupo-20/**` (con los dos asteriscos).
 - **Mi perfil:** pestaña en `alumno.html` y `monitor.html` para corregir los datos y cambiar la contraseña. El DNI no se puede cambiar.
-- **Privacidad:** `privacidad.html` (enlazada en el pie de todas las páginas) y casilla de consentimiento al registrarse; la fecha de aceptación se guarda en los metadatos de la cuenta (`acepta_privacidad`). Falta rellenar el correo de contacto del grupo en esa página.
+- **Privacidad:** `privacidad.html` (enlazada en el pie de todas las páginas) y casilla de consentimiento al registrarse; la fecha de aceptación se guarda en los metadatos de la cuenta (`acepta_privacidad`). El correo de contacto del grupo (alexcebreirovega2004@gmail.com) aparece en esa página.
 - **Borrar mi cuenta (alumnos):** la función `eliminar_mi_cuenta()` borra la ficha del alumno (sus inscripciones y préstamos caen en cascada) y su usuario de Auth. Es `security definer`, solo borra la cuenta de quien llama y no vale para monitores.
 - **Sesiones que ya han empezado:** el trigger `inscripcion_no_pasada` impide inscribir a nadie (se compara con la hora de Madrid).
 - **Cambiar el horario de una sesión:** el trigger `sesion_cambio_horario` rechaza el cambio si el material prestado dejara de alcanzar al coincidir con otras sesiones.
