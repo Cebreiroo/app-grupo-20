@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
   <title>Monitor - Sesiones de surf</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg?v=4">
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700&display=swap">
-  <link rel="stylesheet" href="estilos.css?v=4">
+  <link rel="stylesheet" href="estilos.css?v=5">
 </head>
 <body>
   <header class="barra barra-compacta">
     <div class="barra-interior">
       <div class="marca">
-        <img src="logo.svg?v=4" alt="" width="58" height="58">
+        <img src="logo.svg?v=5" alt="" width="58" height="58">
         <div>
           <h1>Sesiones de surf</h1>
           <p>Zona del monitor</p>
@@ -69,6 +69,28 @@
           <ul id="detalle-alumnos"></ul>
           <button type="button" id="btn-cerrar-detalle">Cerrar</button>
         </div>
+
+        <div id="panel-editar" class="panel" hidden>
+          <h3>Editar sesión</h3>
+          <form id="form-editar">
+            <label>Fecha <input type="date" id="editar-fecha" required></label>
+            <label>Hora de inicio <input type="time" id="editar-hora" required></label>
+            <label>Playa <input type="text" id="editar-playa" required></label>
+            <label>Nivel
+              <select id="editar-nivel" required>
+                <option value="iniciacion">Iniciación</option>
+                <option value="medio">Medio</option>
+                <option value="avanzado">Avanzado</option>
+              </select>
+            </label>
+            <label>Duración (minutos) <input type="number" id="editar-duracion" min="1" required></label>
+            <p class="ayuda">Si la sesión tiene material prestado y el nuevo horario coincide con otras sesiones, el cambio se rechaza cuando el material no alcanza para todos.</p>
+            <div>
+              <button type="submit">Guardar cambios</button>
+              <button type="button" id="btn-cancelar-edicion">Cancelar</button>
+            </div>
+          </form>
+        </div>
       </section>
 
       <!-- Crear una sesión -->
@@ -86,6 +108,8 @@
             </select>
           </label>
           <label>Duración (minutos) <input type="number" id="duracion" min="1" required></label>
+          <label>Repetir cada semana durante (semanas) <input type="number" id="semanas" min="1" max="12" value="1"></label>
+          <p class="ayuda">1 = solo esta sesión. Con 4 se crean 4 sesiones iguales, una cada semana, a la misma hora.</p>
           <label class="casilla"><input type="checkbox" id="darla" checked> Apuntarme a esta sesión</label>
           <button type="submit">Crear sesión</button>
         </form>
@@ -152,7 +176,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
-  <script src="comun.js?v=4"></script>
-  <script src="monitor.js?v=4"></script>
+  <script src="comun.js?v=5"></script>
+  <script src="monitor.js?v=5"></script>
 </body>
 </html>

@@ -52,6 +52,7 @@ El modelo entidad-relación original está en `docs/modelo-er.png`. Nombres en e
 - **Borrar mi cuenta (alumnos):** la función `eliminar_mi_cuenta()` borra la ficha del alumno (sus inscripciones y préstamos caen en cascada) y su usuario de Auth. Es `security definer`, solo borra la cuenta de quien llama y no vale para monitores.
 - **Sesiones que ya han empezado:** el trigger `inscripcion_no_pasada` impide inscribir a nadie (se compara con la hora de Madrid).
 - **Cambiar el horario de una sesión:** el trigger `sesion_cambio_horario` rechaza el cambio si el material prestado dejara de alcanzar al coincidir con otras sesiones.
+- **Editar y repetir sesiones (monitores):** botón **Editar** en la tabla de sesiones (fecha, hora, playa, nivel y duración) y, al crear, el campo "Repetir cada semana durante N semanas" (de 1 a 12) crea N sesiones iguales, una por semana (`sumarDias()` en `comun.js`).
 - **Mantener Supabase activo:** `.github/workflows/mantener-activo.yml` hace una consulta pública los lunes y los jueves para que el plan gratuito no pause el proyecto. GitHub desactiva las tareas programadas tras 60 días sin actividad en el repo.
 
 ## Reglas de negocio
