@@ -27,10 +27,36 @@ async function cargarFicha() {
   document.getElementById('zona-ficha').hidden = miMonitor !== null;
   document.getElementById('zona-principal').hidden = miMonitor === null;
   if (miMonitor) {
+    rellenarPerfil();
     await cargarMateriales();
     await cargarSesiones();
   }
 }
+
+// PARTE 1b: Mi perfil (corregir mis datos o cambiar la contraseña)
+function rellenarPerfil() {
+  document.getElementById('perfil-dni').value = miMonitor.dni_monitor;
+  document.getElementById('perfil-nombre').value = miMonitor.nombre;
+  document.getElementById('perfil-edad').value = miMonitor.edad ?? '';
+  document.getElementById('perfil-telefono').value = miMonitor.telefono ?? '';
+}
+
+document.getElementById('form-perfil').addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  const { data, error } = await cliente.from('monitor').update({
+    nombre: document.getElementById('perfil-nombre').value.trim(),
+    edad: Number(document.getElementById('perfil-edad').value),
+    telefono: textoOpcional(document.getElementById('perfil-telefono').value)
+  }).eq('dni_monitor', miMonitor.dni_monitor).select();
+  if (error || data.length === 0) {
+    mostrarMensaje('mensaje-perfil', 'No se pudo guardar: ' + (error ? error.message : 'no tienes permiso'), true);
+    return;
+  }
+  miMonitor = data[0];
+  avisar('Datos guardados.', false);
+});
+
+document.getElementById('form-clave').addEventListener('submit', (evento) => cambiarClave(evento, 'clave-nueva'));
 
 document.getElementById('form-ficha').addEventListener('submit', async (evento) => {
   evento.preventDefault();

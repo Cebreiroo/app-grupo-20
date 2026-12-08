@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>Cambiar contraseña - Sesiones de surf</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700&display=swap">
+  <link rel="stylesheet" href="estilos.css?v=4">
+</head>
+<body>
+  <header class="barra barra-compacta">
+    <div class="barra-interior">
+      <div class="marca">
+        <img src="logo.svg?v=4" alt="" width="58" height="58">
+        <div>
+          <h1>Sesiones de surf</h1>
+          <p>Cambiar contraseña</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section id="zona-espera">
+      <h2>Comprobando el enlace…</h2>
+      <p class="ayuda">Un momento, estamos comprobando el enlace del correo.</p>
+    </section>
+
+    <section id="zona-invalido" hidden>
+      <h2>El enlace no es válido</h2>
+      <p>El enlace ha caducado o ya se ha usado. Vuelve al inicio y pide uno nuevo con "¿Has olvidado tu contraseña?".</p>
+      <p><a href="index.html">Volver al inicio</a></p>
+    </section>
+
+    <section id="zona-formulario" hidden>
+      <h2>Elige tu nueva contraseña</h2>
+      <form id="form-nueva-clave">
+        <label>Contraseña nueva (mínimo 8 caracteres) <input type="password" id="clave1" required minlength="8" autocomplete="new-password"></label>
+        <label>Repite la contraseña <input type="password" id="clave2" required minlength="8" autocomplete="new-password"></label>
+        <button type="submit">Guardar contraseña</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie-interior">
+      <span>Grupo 20 · Sesiones de surf</span>
+      <a href="privacidad.html">Política de privacidad</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
+  <script src="comun.js?v=4"></script>
+  <script src="restablecer.js?v=4"></script>
+</body>
+</html>

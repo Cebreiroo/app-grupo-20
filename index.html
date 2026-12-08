@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
   <title>Sesiones de surf - Grupo 20</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg?v=3">
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700&display=swap">
-  <!-- El número ?v=3 obliga al navegador a bajar la versión nueva: súbelo cuando cambies estilos o scripts -->
-  <link rel="stylesheet" href="estilos.css?v=3">
+  <!-- El número ?v=4 obliga al navegador a bajar la versión nueva: súbelo cuando cambies estilos o scripts -->
+  <link rel="stylesheet" href="estilos.css?v=4">
 </head>
 <body>
   <header class="barra">
     <div class="barra-interior">
       <div class="marca">
-        <img src="logo.svg?v=3" alt="" width="58" height="58">
+        <img src="logo.svg?v=4" alt="" width="58" height="58">
         <div>
           <h1>Sesiones de surf</h1>
           <p>Horarios, playas y niveles. Apúntate a tu próxima ola.</p>
@@ -65,6 +65,8 @@
           <label>Contraseña <input type="password" id="clave" required autocomplete="current-password"></label>
           <button type="submit">Entrar</button>
         </form>
+        <p class="ayuda">¿Has olvidado tu contraseña? Escribe tu correo arriba y pulsa
+          <button type="button" id="btn-olvide" class="enlace">enviarme un enlace para cambiarla</button>.</p>
         <p id="mensaje-login" class="mensaje"></p>
       </section>
 
@@ -75,6 +77,8 @@
         <form id="form-registro">
           <label>Correo <input type="email" id="registro-correo" required autocomplete="email"></label>
           <label>Contraseña (mínimo 8 caracteres) <input type="password" id="registro-clave" required minlength="8" autocomplete="new-password"></label>
+          <label class="casilla"><input type="checkbox" id="registro-acepto" required>
+            <span>He leído la <a href="privacidad.html">política de privacidad</a> y acepto que se guarden mis datos para gestionar mis sesiones.</span></label>
           <button type="submit">Crear cuenta</button>
         </form>
         <p id="mensaje-registro" class="mensaje"></p>
@@ -82,8 +86,15 @@
     </div>
   </main>
 
+  <footer class="pie">
+    <div class="pie-interior">
+      <span>Grupo 20 · Sesiones de surf</span>
+      <a href="privacidad.html">Política de privacidad</a>
+    </div>
+  </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
-  <script src="comun.js?v=3"></script>
-  <script src="inicio.js?v=3"></script>
+  <script src="comun.js?v=4"></script>
+  <script src="inicio.js?v=4"></script>
 </body>
 </html>

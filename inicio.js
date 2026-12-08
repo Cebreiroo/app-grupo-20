@@ -86,6 +86,30 @@ document.getElementById('form-login').addEventListener('submit', async (evento) 
   location.replace(esCorreoMonitor(data.user.email) ? 'monitor.html' : 'alumno.html');
 });
 
+// PARTE 2b: recuperar la contraseña. Supabase envía un correo con un enlace que lleva a restablecer.html.
+document.getElementById('btn-olvide').addEventListener('click', async () => {
+  const correo = document.getElementById('correo').value.trim();
+  if (correo === '') {
+    avisar('Escribe tu correo en el formulario de arriba y vuelve a pulsar.', true);
+    return;
+  }
+  const { error } = await cliente.auth.resetPasswordForEmail(correo, {
+    redirectTo: location.origin + location.pathname.replace(/[^/]*$/, '') + 'restablecer.html'
+  });
+  if (error) {
+    avisar('No se pudo enviar el correo: ' + error.message, true);
+    return;
+  }
+  // El mensaje es el mismo exista o no la cuenta, para no revelar qué correos están registrados
+  avisar('Si hay una cuenta con ese correo, te hemos enviado un enlace para cambiar la contraseña.', false);
+});
+
+// Mensaje tras borrar la cuenta (la página de alumno redirige aquí con ?cuenta=eliminada)
+if (new URLSearchParams(location.search).get('cuenta') === 'eliminada') {
+  avisar('Tu cuenta y tus datos se han eliminado.', false);
+  history.replaceState(null, '', location.pathname);
+}
+
 // PARTE 3: registro de alumnos (las cuentas de monitor las crea el grupo)
 document.getElementById('form-registro').addEventListener('submit', async (evento) => {
   evento.preventDefault();
@@ -102,7 +126,11 @@ document.getElementById('form-registro').addEventListener('submit', async (event
   const { error } = await cliente.auth.signUp({
     email: correo,
     password: clave,
-    options: { emailRedirectTo: location.origin + location.pathname }
+    options: {
+      emailRedirectTo: location.origin + location.pathname,
+      // Se guarda cuándo se aceptó la política de privacidad junto con la cuenta
+      data: { acepta_privacidad: new Date().toISOString() }
+    }
   });
   document.getElementById('registro-clave').value = '';
   if (error) {
