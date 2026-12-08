@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Un surfista sobre una ola al atardecer">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#082a46"/>
+      <stop offset="0.55" stop-color="#0c5f86"/>
+      <stop offset="1" stop-color="#2bb0c4"/>
+    </linearGradient>
+    <radialGradient id="resplandor" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd98a" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#ff9d6c" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ff7a59" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#27b4cb"/>
+      <stop offset="1" stop-color="#0b6f94"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="420" fill="url(#cielo)"/>
+
+  <!-- sol -->
+  <circle cx="1390" cy="120" r="210" fill="url(#resplandor)"/>
+  <circle cx="1390" cy="120" r="58" fill="#ffe3a3"/>
+
+  <!-- nubes suaves -->
+  <ellipse cx="760" cy="70" rx="150" ry="14" fill="#ffffff" fill-opacity="0.10"/>
+  <ellipse cx="860" cy="98" rx="110" ry="10" fill="#ffffff" fill-opacity="0.08"/>
+  <ellipse cx="1180" cy="52" rx="120" ry="11" fill="#ffffff" fill-opacity="0.09"/>
+
+  <!-- olas lejanas -->
+  <path d="M0 300 Q100 268 200 300 T400 300 T600 300 T800 300 T1000 300 T1200 300 T1400 300 T1600 300 V420 H0Z" fill="#ffffff" fill-opacity="0.10"/>
+  <path d="M0 334 Q120 298 240 334 T480 334 T720 334 T960 334 T1200 334 T1440 334 T1680 334 V420 H0Z" fill="#ffffff" fill-opacity="0.13"/>
+
+  <!-- el agua sigue hasta el borde derecho -->
+  <path d="M1200 332 C 1380 332 1500 326 1600 318 V420 H1200Z" fill="#0f84a6"/>
+
+  <!-- ola grande, espuma y surfista (desplazados a la izquierda para dejar libre la derecha) -->
+  <g transform="translate(-200 0)">
+  <path d="M840 420 C 930 350 980 300 1050 262 C 1110 232 1200 228 1262 262 C 1330 298 1410 334 1490 334 C 1540 334 1580 326 1600 318 V420 Z" fill="url(#agua)"/>
+  <path d="M900 420 C 990 372 1060 336 1140 322 C 1230 306 1330 330 1420 360 C 1480 378 1540 378 1600 366 V420 Z" fill="#ffffff" fill-opacity="0.12"/>
+
+  <!-- espuma de la cresta -->
+  <path d="M1000 296 C 1050 256 1130 232 1210 238 C 1240 240 1262 250 1280 262" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-opacity="0.9"/>
+  <path d="M1290 270 C 1330 296 1380 322 1440 330" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
+  <circle cx="1296" cy="236" r="5" fill="#ffffff" fill-opacity="0.8"/>
+  <circle cx="1318" cy="222" r="3.5" fill="#ffffff" fill-opacity="0.7"/>
+  <circle cx="1282" cy="212" r="3" fill="#ffffff" fill-opacity="0.6"/>
+  <circle cx="1338" cy="246" r="3" fill="#ffffff" fill-opacity="0.6"/>
+
+  <!-- surfista sobre la tabla -->
+  <g transform="translate(1056 128)">
+    <!-- tabla -->
+    <path d="M-12 120 C 40 104 120 100 192 108 C 207 110 214 116 216 121 C 150 130 60 136 -12 120 Z" fill="#fff1d6"/>
+    <path d="M18 118 C 80 108 140 108 192 113" fill="none" stroke="#f2603f" stroke-width="5" stroke-linecap="round"/>
+    <!-- piernas -->
+    <path d="M62 110 L80 82 L100 60" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M142 108 L126 82 L100 60" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- tronco -->
+    <path d="M100 60 L112 24" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+    <!-- brazos abiertos -->
+    <path d="M110 30 L68 42" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+    <path d="M112 28 L160 18" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+    <!-- cabeza -->
+    <circle cx="117" cy="8" r="11" fill="#ffe0c2"/>
+  </g>
+  </g>
+
+  <!-- primer plano -->
+  <path d="M0 372 Q130 346 260 372 T520 372 T780 372 T1040 372 T1300 372 T1560 372 T1820 372 V420 H0Z" fill="#073a57" fill-opacity="0.55"/>
+</svg>

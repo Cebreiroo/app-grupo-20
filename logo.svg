@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sesiones de surf">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3b5c"/>
+      <stop offset="1" stop-color="#14a3b8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#fondo)"/>
+  <circle cx="46" cy="19" r="7" fill="#ffd27a"/>
+  <path d="M6 44 C 14 30 25 27 33 35 C 39 41 47 42 58 30 V58 H6Z" fill="#ffffff"/>
+  <path d="M6 49 C 16 41 25 45 33 49 C 43 53 51 49 58 43 V58 H6Z" fill="#14a3b8"/>
+  <path d="M12 21 C 22 14 34 14 40 20" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+</svg>
