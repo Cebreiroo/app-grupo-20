@@ -1,4 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Un surfista sobre una ola al atardecer">
+  <style>
+    /* Movimiento suave: las olas se deslizan, el surfista flota y el sol late. Se desactiva con "reducir movimiento". */
+    .ola-a { animation: deriva-a 16s linear infinite; }
+    .ola-b { animation: deriva-b 12s linear infinite; }
+    .ola-c { animation: deriva-c 9s linear infinite; }
+    @keyframes deriva-a { to { transform: translateX(-200px); } }
+    @keyframes deriva-b { to { transform: translateX(-240px); } }
+    @keyframes deriva-c { to { transform: translateX(-260px); } }
+
+    .ola-grande { animation: sube-baja 5s ease-in-out infinite alternate; }
+    @keyframes sube-baja { from { transform: translateY(3px); } to { transform: translateY(-5px); } }
+
+    .surfista { animation: flota 3.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 90%; }
+    @keyframes flota { from { transform: translateY(2px) rotate(-1.2deg); } to { transform: translateY(-6px) rotate(1.2deg); } }
+
+    .espuma { animation: brilla 3.6s ease-in-out infinite alternate; }
+    @keyframes brilla { from { stroke-opacity: 0.55; } to { stroke-opacity: 1; } }
+
+    .gotas circle { animation: gota 3s ease-in-out infinite alternate; }
+    .gotas circle:nth-child(2) { animation-delay: -0.8s; }
+    .gotas circle:nth-child(3) { animation-delay: -1.6s; }
+    .gotas circle:nth-child(4) { animation-delay: -2.2s; }
+    @keyframes gota { from { transform: translateY(0); opacity: 0.45; } to { transform: translateY(-7px); opacity: 0.95; } }
+
+    .resplandor { animation: pulso 5s ease-in-out infinite alternate; }
+    @keyframes pulso { from { opacity: 0.7; } to { opacity: 1; } }
+
+    .nube { animation: pasa 22s ease-in-out infinite alternate; }
+    @keyframes pasa { from { transform: translateX(0); } to { transform: translateX(70px); } }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
   <defs>
     <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#082a46"/>
@@ -19,52 +51,58 @@
   <rect width="1600" height="420" fill="url(#cielo)"/>
 
   <!-- sol -->
-  <circle cx="1390" cy="120" r="210" fill="url(#resplandor)"/>
+  <circle class="resplandor" cx="1390" cy="120" r="210" fill="url(#resplandor)"/>
   <circle cx="1390" cy="120" r="58" fill="#ffe3a3"/>
 
   <!-- nubes suaves -->
-  <ellipse cx="760" cy="70" rx="150" ry="14" fill="#ffffff" fill-opacity="0.10"/>
-  <ellipse cx="860" cy="98" rx="110" ry="10" fill="#ffffff" fill-opacity="0.08"/>
-  <ellipse cx="1180" cy="52" rx="120" ry="11" fill="#ffffff" fill-opacity="0.09"/>
+  <ellipse class="nube" cx="760" cy="70" rx="150" ry="14" fill="#ffffff" fill-opacity="0.10"/>
+  <ellipse class="nube" cx="860" cy="98" rx="110" ry="10" fill="#ffffff" fill-opacity="0.08"/>
+  <ellipse class="nube" cx="1180" cy="52" rx="120" ry="11" fill="#ffffff" fill-opacity="0.09"/>
 
-  <!-- olas lejanas -->
-  <path d="M0 300 Q100 268 200 300 T400 300 T600 300 T800 300 T1000 300 T1200 300 T1400 300 T1600 300 V420 H0Z" fill="#ffffff" fill-opacity="0.10"/>
-  <path d="M0 334 Q120 298 240 334 T480 334 T720 334 T960 334 T1200 334 T1440 334 T1680 334 V420 H0Z" fill="#ffffff" fill-opacity="0.13"/>
+  <!-- olas lejanas (se deslizan hacia la izquierda; el dibujo se repite, por eso no se nota el salto) -->
+  <path class="ola-a" d="M0 300 Q100 268 200 300 T400 300 T600 300 T800 300 T1000 300 T1200 300 T1400 300 T1600 300 T1800 300 V420 H0Z" fill="#ffffff" fill-opacity="0.10"/>
+  <path class="ola-b" d="M0 334 Q120 298 240 334 T480 334 T720 334 T960 334 T1200 334 T1440 334 T1680 334 T1920 334 V420 H0Z" fill="#ffffff" fill-opacity="0.13"/>
 
   <!-- el agua sigue hasta el borde derecho -->
   <path d="M1200 332 C 1380 332 1500 326 1600 318 V420 H1200Z" fill="#0f84a6"/>
 
   <!-- ola grande, espuma y surfista (desplazados a la izquierda para dejar libre la derecha) -->
   <g transform="translate(-200 0)">
-  <path d="M840 420 C 930 350 980 300 1050 262 C 1110 232 1200 228 1262 262 C 1330 298 1410 334 1490 334 C 1540 334 1580 326 1600 318 V420 Z" fill="url(#agua)"/>
-  <path d="M900 420 C 990 372 1060 336 1140 322 C 1230 306 1330 330 1420 360 C 1480 378 1540 378 1600 366 V420 Z" fill="#ffffff" fill-opacity="0.12"/>
+    <g class="ola-grande">
+      <path d="M840 420 C 930 350 980 300 1050 262 C 1110 232 1200 228 1262 262 C 1330 298 1410 334 1490 334 C 1540 334 1580 326 1600 318 V420 Z" fill="url(#agua)"/>
+      <path d="M900 420 C 990 372 1060 336 1140 322 C 1230 306 1330 330 1420 360 C 1480 378 1540 378 1600 366 V420 Z" fill="#ffffff" fill-opacity="0.12"/>
 
-  <!-- espuma de la cresta -->
-  <path d="M1000 296 C 1050 256 1130 232 1210 238 C 1240 240 1262 250 1280 262" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-opacity="0.9"/>
-  <path d="M1290 270 C 1330 296 1380 322 1440 330" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
-  <circle cx="1296" cy="236" r="5" fill="#ffffff" fill-opacity="0.8"/>
-  <circle cx="1318" cy="222" r="3.5" fill="#ffffff" fill-opacity="0.7"/>
-  <circle cx="1282" cy="212" r="3" fill="#ffffff" fill-opacity="0.6"/>
-  <circle cx="1338" cy="246" r="3" fill="#ffffff" fill-opacity="0.6"/>
+      <!-- espuma de la cresta -->
+      <path class="espuma" d="M1000 296 C 1050 256 1130 232 1210 238 C 1240 240 1262 250 1280 262" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-opacity="0.9"/>
+      <path d="M1290 270 C 1330 296 1380 322 1440 330" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
+      <g class="gotas">
+        <circle cx="1296" cy="236" r="5" fill="#ffffff"/>
+        <circle cx="1318" cy="222" r="3.5" fill="#ffffff"/>
+        <circle cx="1282" cy="212" r="3" fill="#ffffff"/>
+        <circle cx="1338" cy="246" r="3" fill="#ffffff"/>
+      </g>
 
-  <!-- surfista sobre la tabla -->
-  <g transform="translate(1056 128)">
-    <!-- tabla -->
-    <path d="M-12 120 C 40 104 120 100 192 108 C 207 110 214 116 216 121 C 150 130 60 136 -12 120 Z" fill="#fff1d6"/>
-    <path d="M18 118 C 80 108 140 108 192 113" fill="none" stroke="#f2603f" stroke-width="5" stroke-linecap="round"/>
-    <!-- piernas -->
-    <path d="M62 110 L80 82 L100 60" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M142 108 L126 82 L100 60" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- tronco -->
-    <path d="M100 60 L112 24" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
-    <!-- brazos abiertos -->
-    <path d="M110 30 L68 42" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-    <path d="M112 28 L160 18" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-    <!-- cabeza -->
-    <circle cx="117" cy="8" r="11" fill="#ffe0c2"/>
-  </g>
+      <!-- surfista sobre la tabla -->
+      <g transform="translate(1056 128)">
+        <g class="surfista">
+          <!-- tabla -->
+          <path d="M-12 120 C 40 104 120 100 192 108 C 207 110 214 116 216 121 C 150 130 60 136 -12 120 Z" fill="#fff1d6"/>
+          <path d="M18 118 C 80 108 140 108 192 113" fill="none" stroke="#f2603f" stroke-width="5" stroke-linecap="round"/>
+          <!-- piernas -->
+          <path d="M62 110 L80 82 L100 60" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M142 108 L126 82 L100 60" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- tronco -->
+          <path d="M100 60 L112 24" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+          <!-- brazos abiertos -->
+          <path d="M110 30 L68 42" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+          <path d="M112 28 L160 18" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+          <!-- cabeza -->
+          <circle cx="117" cy="8" r="11" fill="#ffe0c2"/>
+        </g>
+      </g>
+    </g>
   </g>
 
   <!-- primer plano -->
-  <path d="M0 372 Q130 346 260 372 T520 372 T780 372 T1040 372 T1300 372 T1560 372 T1820 372 V420 H0Z" fill="#073a57" fill-opacity="0.55"/>
+  <path class="ola-c" d="M0 372 Q130 346 260 372 T520 372 T780 372 T1040 372 T1300 372 T1560 372 T1820 372 T2080 372 V420 H0Z" fill="#073a57" fill-opacity="0.55"/>
 </svg>
