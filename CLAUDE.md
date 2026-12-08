@@ -1,7 +1,7 @@
 # app-grupo-20
 
 ## Qué es la app
-Aplicación para organizar sesiones de surf: el material necesario, los horarios y la localización (playa) de las sesiones, el número de alumnos inscritos, etc.
+**Wavelog** es una aplicación para organizar sesiones de surf: el material necesario, los horarios y la localización (playa) de las sesiones, el número de alumnos inscritos, etc.
 
 ## Grupo 20
 - David Bolaños Olveira
