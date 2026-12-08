@@ -127,14 +127,17 @@ async function dejarDeDarla(sesion) {
 }
 
 async function eliminarSesion(sesion) {
+  // Una sesión con alumnos inscritos no se puede eliminar: la base de datos lo impide
+  if (sesion.inscripcion[0].count > 0) {
+    mostrarMensaje('mensaje-lista',
+      'No se puede eliminar: tiene alumnos inscritos. Quita primero sus inscripciones (botón Alumnos).', true);
+    return;
+  }
   const seguro = confirm('¿Eliminar la sesión del ' + textoSesion(sesion) + '? No se puede deshacer.');
   if (!seguro) return;
   const { error } = await cliente.from('sesion').delete().eq('id_sesion', sesion.id_sesion);
   if (error) {
-    const texto = error.code === '23503'
-      ? 'Tiene alumnos inscritos. Cancela primero sus inscripciones (botón Alumnos).'
-      : error.message;
-    mostrarMensaje('mensaje-lista', 'No se pudo eliminar: ' + texto, true);
+    mostrarMensaje('mensaje-lista', 'No se pudo eliminar: ' + error.message, true);
     return;
   }
   mostrarMensaje('mensaje-lista', 'Sesión eliminada.', false);
