@@ -13,6 +13,21 @@ button { cursor: pointer; }
 
 .filtros { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: end; }
 
+.barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; border-bottom: 1px solid #d5dde3; margin-bottom: 1rem; }
+.panel { border: 1px solid #d5dde3; border-radius: 6px; padding: 0.6rem 1rem; margin: 0.8rem 0; }
+.casilla { display: flex; align-items: center; gap: 0.4rem; }
+.acciones { white-space: nowrap; }
+.acciones button { margin-right: 0.3rem; }
+
+/* Calendario mensual */
+.navegacion-mes { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin: 0.5rem 0; }
+.calendario-rejilla { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.calendario-cabecera { font-weight: bold; text-align: center; padding: 0.2rem; background: #eef3f6; }
+.calendario-dia { min-height: 5rem; border: 1px solid #d5dde3; padding: 0.2rem; display: flex; flex-direction: column; gap: 2px; }
+.calendario-dia.vacio { background: #f7f9fa; border-color: transparent; }
+.calendario-numero { font-size: 0.8rem; color: #5b6b76; }
+.calendario-sesion { font-size: 0.75rem; padding: 0.2rem; text-align: left; overflow-wrap: anywhere; }
+
 /* Móvil: la tabla se desliza de lado si no cabe, y los formularios usan todo el ancho */
 .tabla-scroll { overflow-x: auto; }
 @media (max-width: 600px) {
@@ -20,4 +35,6 @@ button { cursor: pointer; }
   form { max-width: none; }
   input, select, button { padding: 0.6rem; }
   th, td { padding: 0.4rem 0.4rem; font-size: 0.9rem; }
+  .calendario-dia { min-height: 3.5rem; }
+  .calendario-sesion { font-size: 0.65rem; }
 }

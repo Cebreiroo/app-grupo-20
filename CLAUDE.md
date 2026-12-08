@@ -13,7 +13,7 @@ Aplicación para organizar sesiones de surf: el material necesario, los horarios
 - `supabase-js` cargado desde CDN.
 - Base de datos y API: Supabase (proyecto `app-grupo-20`).
 - Publicada en GitHub Pages desde la rama `main`: https://cebreiroo.github.io/app-grupo-20/ (Cloudflare Pages se descartó para tener una sola publicación).
-- Ficheros de la web: `index.html` (estructura), `estilos.css` (aspecto) y `app.js` (código).
+- Ficheros de la web: `index.html` (inicio: sesiones públicas, entrar y registro de alumnos), `alumno.html` y `monitor.html` (una página por rol), `estilos.css` (aspecto) y los scripts `comun.js` (conexión con Supabase y utilidades), `calendario.js` (calendario mensual), `inicio.js`, `alumno.js` y `monitor.js`.
 - Migraciones SQL en `supabase/migraciones/`.
 
 ### Conexión a Supabase (datos públicos)
@@ -27,15 +27,24 @@ El modelo entidad-relación original está en `docs/modelo-er.png`. Nombres en e
 
 | Tabla | Clave primaria | Para qué sirve |
 |---|---|---|
-| `alumno` | `dni` | Datos del alumno (nombre, edad, teléfono, nivel) |
-| `monitor` | `dni_monitor` | Datos del monitor (nombre, edad, teléfono) |
+| `alumno` | `dni` | Datos del alumno (nombre, edad, teléfono, nivel, `email` para enlazarlo con su cuenta) |
+| `monitor` | `dni_monitor` | Datos del monitor (nombre, edad, teléfono, `email` para enlazarlo con su cuenta) |
 | `sesion` | `id_sesion` | Fecha, hora de inicio, playa, nivel y duración |
 | `inscripcion` | (`dni_alumno`, `id_sesion`) | Resuelve la N:M alumno–sesión |
 | `imparte` | (`id_sesion`, `dni_monitor`) | Resuelve la N:M monitor–sesión |
 | `material_escuela` | `id_material` | Catálogo de material con su stock total: una fila por tipo y medida (`tipo_material`, `medida`, `stock`; único por tipo y medida) |
 | `prestamo_material` | (`dni_alumno`, `id_sesion`, `id_material`) | Unidad de material que un alumno usa en una sesión; cuelga de `inscripcion` |
+| `movimiento_material` | `id_movimiento` | Registro de control: material que un monitor saca (`salida`) o devuelve (`entrada`) del almacén para una sesión |
 
-Reglas de negocio: niveles `iniciacion`, `medio` o `avanzado`; máximo 3 monitores por sesión y 5 alumnos por monitor.
+## Roles (migración `005_roles.sql`)
+- **Monitor:** usuario cuyo correo acaba en `@monitor.surf.es`. Las cuentas de monitor las crea el grupo a mano en el panel de Supabase, con el correo ya confirmado. Un monitor se apunta y se desapunta de sesiones (`imparte`), crea y elimina sesiones, y anota el material que sale y vuelve al almacén (`movimiento_material`).
+- **Alumno:** cualquier otro usuario con sesión. Se registra solo desde `index.html` y confirma su correo. Ve el calendario de sesiones que han programado los monitores, solo puede apuntarse y desapuntarse él mismo (`inscripcion`) y pedir material prestado para sus sesiones (`prestamo_material`). No puede crear ni borrar sesiones.
+- **La seguridad la dan las políticas RLS**, no las páginas: ocultar botones no protege nada. Las funciones `es_monitor()`, `mi_email()`, `mi_dni_alumno()` y `mi_dni_monitor()` leen el correo del token firmado por Supabase.
+- Las comprobaciones de aforo y de stock son `security definer` para contar todas las filas aunque el usuario solo vea las suyas.
+- **Requisito en Supabase:** en Authentication, "Confirm email" debe estar activado. Si no, cualquiera podría registrarse con un correo `@monitor.surf.es` y hacerse pasar por monitor. En URL Configuration, la Site URL debe ser la de la web publicada para que el enlace del correo de confirmación funcione.
+
+## Reglas de negocio
+Niveles `iniciacion`, `medio` o `avanzado`; máximo 3 monitores por sesión y 5 alumnos por monitor.
 
 Stock de material (migración `004_stock_material.sql`): 60 tablas (15 de cada medida: 6'0, 6'6, 7'0 y 8'0) y 70 neoprenos (S 15, M 25, L 20, XL 10).
 - El stock disponible no se guarda: se calcula como stock total − unidades prestadas en las sesiones que coinciden en el tiempo. Cada sesión ocupa el material desde su inicio hasta 30 minutos después de acabar. Así, sesiones simultáneas (en cualquier playa) comparten stock y, entre sesiones que no coinciden, el stock está completo.

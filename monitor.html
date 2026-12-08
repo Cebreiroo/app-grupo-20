@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitor - Sesiones de surf</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <h1>Sesiones de surf</h1>
+    <p>Monitor: <strong id="usuario"></strong> <button id="btn-salir" type="button">Cerrar sesión</button></p>
+  </header>
+
+  <!-- Ficha: solo la primera vez que entra -->
+  <section id="zona-ficha" hidden>
+    <h2>Completa tu ficha de monitor</h2>
+    <form id="form-ficha">
+      <label>DNI <input type="text" id="ficha-dni" required></label>
+      <label>Nombre <input type="text" id="ficha-nombre" required></label>
+      <label>Edad <input type="number" id="ficha-edad" min="16" max="120" required></label>
+      <label>Teléfono <input type="tel" id="ficha-telefono"></label>
+      <button type="submit">Guardar</button>
+    </form>
+    <p id="mensaje-ficha" class="mensaje"></p>
+  </section>
+
+  <div id="zona-principal" hidden>
+    <!-- Sesiones: apuntarse, dejarlas, ver alumnos y eliminarlas -->
+    <section>
+      <h2>Sesiones</h2>
+      <p>Apúntate a las sesiones que quieras dar (hasta 3 monitores por sesión, 5 alumnos por monitor).</p>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>Hora</th><th>Playa</th><th>Nivel</th><th>Duración</th><th>Monitores</th><th>Alumnos</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+      <p id="mensaje-lista" class="mensaje"></p>
+
+      <div id="detalle-sesion" class="panel" hidden>
+        <h3>Alumnos de la sesión</h3>
+        <p id="detalle-resumen"></p>
+        <ul id="detalle-alumnos"></ul>
+        <button type="button" id="btn-cerrar-detalle">Cerrar</button>
+      </div>
+    </section>
+
+    <!-- Crear una sesión -->
+    <section>
+      <h2>Crear una sesión</h2>
+      <form id="form-sesion">
+        <label>Fecha <input type="date" id="fecha" required></label>
+        <label>Hora de inicio <input type="time" id="hora" required></label>
+        <label>Playa <input type="text" id="playa" required></label>
+        <label>Nivel
+          <select id="nivel" required>
+            <option value="iniciacion">Iniciación</option>
+            <option value="medio">Medio</option>
+            <option value="avanzado">Avanzado</option>
+          </select>
+        </label>
+        <label>Duración (minutos) <input type="number" id="duracion" min="1" required></label>
+        <label class="casilla"><input type="checkbox" id="darla" checked> Apuntarme a esta sesión</label>
+        <button type="submit">Crear sesión</button>
+      </form>
+      <p id="mensaje-form" class="mensaje"></p>
+    </section>
+
+    <!-- Material que sale y vuelve al almacén -->
+    <section>
+      <h2>Material del almacén</h2>
+      <p>Anota el material que sacas del almacén para una sesión y el que devuelves. Los alumnos piden su material aparte, desde su página.</p>
+      <form id="form-almacen">
+        <label>Sesión <select id="almacen-sesion" required></select></label>
+        <label>Material <select id="almacen-material" required></select></label>
+        <label>Movimiento
+          <select id="almacen-tipo" required>
+            <option value="salida">Sale del almacén</option>
+            <option value="entrada">Vuelve al almacén</option>
+          </select>
+        </label>
+        <label>Cantidad <input type="number" id="almacen-cantidad" min="1" required></label>
+        <button type="submit">Anotar</button>
+      </form>
+      <p id="mensaje-almacen" class="mensaje"></p>
+
+      <h3>Pendiente de devolver en esta sesión</h3>
+      <ul id="almacen-pendiente"></ul>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th>Cuándo</th><th>Monitor</th><th>Movimiento</th><th>Material</th><th>Cantidad</th><th></th></tr>
+          </thead>
+          <tbody id="almacen-lista"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
+  <script src="comun.js"></script>
+  <script src="monitor.js"></script>
+</body>
+</html>
