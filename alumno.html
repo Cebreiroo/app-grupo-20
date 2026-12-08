@@ -3,70 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Alumno - Sesiones de surf</title>
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
   <header class="barra">
-    <h1>Sesiones de surf</h1>
-    <p>Alumno: <strong id="usuario"></strong> <button id="btn-salir" type="button">Cerrar sesión</button></p>
+    <div class="barra-interior">
+      <div>
+        <h1>🏄 Sesiones de surf</h1>
+        <p>Zona del alumno</p>
+      </div>
+      <p class="usuario"><strong id="usuario"></strong> <button id="btn-salir" type="button">Cerrar sesión</button></p>
+    </div>
   </header>
 
-  <!-- Ficha: solo la primera vez que entra -->
-  <section id="zona-ficha" hidden>
-    <h2>Completa tu ficha</h2>
-    <p>Necesitamos estos datos para apuntarte a las sesiones.</p>
-    <form id="form-ficha">
-      <label>DNI <input type="text" id="ficha-dni" required></label>
-      <label>Nombre <input type="text" id="ficha-nombre" required></label>
-      <label>Edad <input type="number" id="ficha-edad" min="0" max="120" required></label>
-      <label>Teléfono <input type="tel" id="ficha-telefono"></label>
-      <label>Nivel
-        <select id="ficha-nivel" required>
-          <option value="iniciacion">Iniciación</option>
-          <option value="medio">Medio</option>
-          <option value="avanzado">Avanzado</option>
-        </select>
-      </label>
-      <button type="submit">Guardar</button>
-    </form>
-    <p id="mensaje-ficha" class="mensaje"></p>
-  </section>
-
-  <div id="zona-principal" hidden>
-    <!-- Calendario de las sesiones que han programado los monitores -->
-    <section>
-      <h2>Calendario de sesiones</h2>
-      <div class="navegacion-mes">
-        <button type="button" id="btn-mes-anterior">&larr; Mes anterior</button>
-        <strong id="titulo-mes"></strong>
-        <button type="button" id="btn-mes-siguiente">Mes siguiente &rarr;</button>
-      </div>
-      <div id="calendario" class="calendario"></div>
-      <p id="mensaje-calendario" class="mensaje"></p>
-
-      <div id="detalle-sesion" class="panel" hidden>
-        <h3>Sesión elegida</h3>
-        <p id="detalle-resumen"></p>
-        <p id="detalle-acciones"></p>
-      </div>
-    </section>
-
-    <!-- Material prestado -->
-    <section>
-      <h2>Pedir material prestado</h2>
-      <p>Solo para sesiones en las que estés inscrito: como máximo una tabla y un neopreno por sesión. El stock se comparte con las sesiones que coinciden en el tiempo.</p>
-      <form id="form-prestar">
-        <label>Sesión <select id="prestar-sesion" required></select></label>
-        <label>Material (unidades libres) <select id="prestar-material" required></select></label>
-        <button type="submit">Pedir</button>
+  <main class="contenedor">
+    <!-- Ficha: solo la primera vez que entra -->
+    <section id="zona-ficha" hidden>
+      <h2>Completa tu ficha</h2>
+      <p class="ayuda">Necesitamos estos datos para apuntarte a las sesiones.</p>
+      <form id="form-ficha">
+        <label>DNI <input type="text" id="ficha-dni" required></label>
+        <label>Nombre <input type="text" id="ficha-nombre" required></label>
+        <label>Edad <input type="number" id="ficha-edad" min="0" max="120" required></label>
+        <label>Teléfono <input type="tel" id="ficha-telefono"></label>
+        <label>Nivel
+          <select id="ficha-nivel" required>
+            <option value="iniciacion">Iniciación</option>
+            <option value="medio">Medio</option>
+            <option value="avanzado">Avanzado</option>
+          </select>
+        </label>
+        <button type="submit">Guardar</button>
       </form>
-      <p id="mensaje-prestar" class="mensaje"></p>
-
-      <h3>Mi material</h3>
-      <ul id="mis-prestamos"></ul>
+      <p id="mensaje-ficha" class="mensaje"></p>
     </section>
-  </div>
+
+    <div id="zona-principal" hidden>
+      <nav class="pestanas" aria-label="Secciones">
+        <button type="button" class="pestana" data-pestana="calendario">Calendario</button>
+        <button type="button" class="pestana" data-pestana="material">Mi material</button>
+      </nav>
+
+      <!-- Calendario de las sesiones que han programado los monitores -->
+      <section id="pestana-calendario" class="panel-pestana">
+        <h2>Calendario de sesiones</h2>
+        <div class="navegacion-mes">
+          <button type="button" id="btn-mes-anterior" aria-label="Mes anterior" title="Mes anterior">&larr;</button>
+          <strong id="titulo-mes"></strong>
+          <button type="button" id="btn-mes-siguiente" aria-label="Mes siguiente" title="Mes siguiente">&rarr;</button>
+        </div>
+        <div id="calendario" class="calendario"></div>
+        <div class="leyenda" aria-label="Leyenda del calendario">
+          <span><i class="l-iniciacion"></i> Iniciación</span>
+          <span><i class="l-medio"></i> Medio</span>
+          <span><i class="l-avanzado"></i> Avanzado</span>
+          <span><i class="l-pocas"></i> Quedan pocas plazas</span>
+          <span><i class="l-llena"></i> Sin plazas</span>
+          <span><i class="l-inscrito"></i> Inscrito</span>
+        </div>
+        <p id="mensaje-calendario" class="mensaje"></p>
+
+        <div id="detalle-sesion" class="panel" hidden>
+          <h3>Sesión elegida</h3>
+          <p id="detalle-resumen"></p>
+          <p id="detalle-acciones"></p>
+        </div>
+      </section>
+
+      <!-- Material prestado -->
+      <section id="pestana-material" class="panel-pestana" hidden>
+        <h2>Pedir material prestado</h2>
+        <p class="ayuda">Solo para sesiones en las que estés inscrito: como máximo una tabla y un neopreno por sesión. El stock se comparte con las sesiones que coinciden en el tiempo.</p>
+        <form id="form-prestar">
+          <label>Sesión <select id="prestar-sesion" required></select></label>
+          <label>Material (unidades libres) <select id="prestar-material" required></select></label>
+          <button type="submit">Pedir</button>
+        </form>
+        <p id="mensaje-prestar" class="mensaje"></p>
+
+        <h3>Mi material</h3>
+        <ul id="mis-prestamos"></ul>
+      </section>
+    </div>
+  </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
   <script src="comun.js"></script>

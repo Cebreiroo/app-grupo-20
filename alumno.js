@@ -16,6 +16,7 @@ async function iniciar() {
   if (!usuario) return;
   document.getElementById('usuario').textContent = usuario.email;
   document.getElementById('btn-salir').addEventListener('click', cerrarSesion);
+  iniciarPestanas();
   await cargarFicha();
 }
 
@@ -66,7 +67,7 @@ async function cargarTodo() {
   sesiones = lista.data;
   plazas = new Map(libres.data.map((p) => [p.id_sesion, p.plazas_libres]));
   misSesiones = new Set(inscritas.data.map((i) => i.id_sesion));
-  mostrarMensaje('mensaje-calendario', sesiones.length === 0 ? 'Todavía no hay sesiones programadas.' : '', false);
+  mostrarMensaje('mensaje-calendario', sesiones.length === 0 ? 'Todavía no hay sesiones programadas.' : '', false, true);
   pintarMes();
   if (sesionElegida) {
     sesionElegida = sesiones.find((s) => s.id_sesion === sesionElegida.id_sesion) ?? null;
@@ -84,7 +85,18 @@ function pintarMes() {
       const libres = plazas.get(s.id_sesion) ?? 0;
       return libres === 0 ? 'sin plazas' : libres + ' plazas';
     },
-    alElegir: (s) => { sesionElegida = s; pintarDetalle(); }
+    // Color de fondo: inscrito, sin plazas, pocas plazas (2 o menos) o con plazas
+    estado: (s) => {
+      if (misSesiones.has(s.id_sesion)) return 'inscrito';
+      const libres = plazas.get(s.id_sesion) ?? 0;
+      return libres === 0 ? 'llena' : (libres <= 2 ? 'pocas' : 'libre');
+    },
+    alElegir: (s) => {
+      sesionElegida = s;
+      pintarDetalle();
+      // En el móvil el detalle queda debajo del calendario: se baja hasta él
+      document.getElementById('detalle-sesion').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   });
 }
 
@@ -109,13 +121,13 @@ function pintarDetalle() {
   const pasada = new Date(s.fecha + 'T' + s.hora_inicio) < new Date();
 
   document.getElementById('detalle-resumen').textContent =
-    textoSesion(s) + ' · nivel ' + (s.nivel ?? '-') + ' · ' + s.duracion + ' min · ' +
+    textoSesion(s) + ' · nivel ' + (NOMBRES_NIVEL[s.nivel] ?? '-') + ' · ' + s.duracion + ' min · ' +
     libres + ' plazas libres';
 
   const acciones = document.getElementById('detalle-acciones');
   acciones.replaceChildren();
   if (inscrito) {
-    acciones.appendChild(crearBoton('Cancelar mi inscripción', cancelarInscripcion));
+    acciones.appendChild(crearBoton('Cancelar mi inscripción', cancelarInscripcion, 'peligro'));
   } else if (pasada) {
     acciones.textContent = 'Esta sesión ya ha empezado.';
   } else if (libres === 0) {
@@ -180,7 +192,7 @@ async function actualizarMaterialDisponible() {
     valor: m.id_material,
     texto: textoPieza(m) + ' (quedan ' + m.disponible + ')'
   })));
-  mostrarMensaje('mensaje-prestar', conStock.length === 0 ? 'No queda material libre en esa sesión.' : '', false);
+  mostrarMensaje('mensaje-prestar', conStock.length === 0 ? 'No queda material libre en esa sesión.' : '', false, true);
 }
 document.getElementById('prestar-sesion').addEventListener('change', actualizarMaterialDisponible);
 

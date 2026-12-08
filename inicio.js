@@ -14,7 +14,8 @@ let sesionesCargadas = [];
 async function cargarSesiones() {
   const { data, error } = await cliente.from('sesion').select('*').order('fecha').order('hora_inicio');
   if (error) {
-    mostrarMensaje('mensaje-lista', 'No se pudieron cargar las sesiones: ' + error.message, true);
+    document.getElementById('lista').replaceChildren();
+    mostrarMensaje('mensaje-lista', 'No se pudieron cargar las sesiones: ' + error.message, true, true);
     return;
   }
   sesionesCargadas = data;
@@ -38,19 +39,19 @@ function pintarSesiones() {
   const sesiones = sesionesFiltradas();
 
   if (sesionesCargadas.length === 0) {
-    mostrarMensaje('mensaje-lista', 'Todavía no hay sesiones.', false);
+    mostrarMensaje('mensaje-lista', 'Todavía no hay sesiones. Vuelve pronto: los monitores las irán programando.', false, true);
   } else if (sesiones.length === 0) {
-    mostrarMensaje('mensaje-lista', 'Ninguna sesión cumple los filtros.', false);
+    mostrarMensaje('mensaje-lista', 'Ninguna sesión cumple los filtros.', false, true);
   } else {
-    mostrarMensaje('mensaje-lista', '', false);
+    mostrarMensaje('mensaje-lista', '', false, true);
   }
 
   for (const sesion of sesiones) {
     const fila = document.createElement('tr');
-    for (const texto of [sesion.fecha, sesion.hora_inicio.slice(0, 5), sesion.playa,
-      sesion.nivel ?? '-', sesion.duracion + ' min']) {
+    for (const contenido of [formatoFecha(sesion.fecha), sesion.hora_inicio.slice(0, 5), sesion.playa,
+      crearInsigniaNivel(sesion.nivel), sesion.duracion + ' min']) {
       const celda = document.createElement('td');
-      celda.textContent = texto; // textContent evita que se cuele HTML en la página
+      celda.append(contenido); // append con texto no interpreta HTML: es seguro
       fila.appendChild(celda);
     }
     lista.appendChild(fila);

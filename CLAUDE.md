@@ -15,6 +15,7 @@ Aplicación para organizar sesiones de surf: el material necesario, los horarios
 - Publicada en GitHub Pages desde la rama `main`: https://cebreiroo.github.io/app-grupo-20/ (Cloudflare Pages se descartó para tener una sola publicación).
 - Ficheros de la web: `index.html` (inicio: sesiones públicas, entrar y registro de alumnos), `alumno.html` y `monitor.html` (una página por rol), `estilos.css` (aspecto) y los scripts `comun.js` (conexión con Supabase y utilidades), `calendario.js` (calendario mensual), `inicio.js`, `alumno.js` y `monitor.js`.
 - Migraciones SQL en `supabase/migraciones/`.
+- **Diseño:** tema de surf (azul océano, arena y acento coral) definido con variables CSS al principio de `estilos.css`: cambiar un color ahí cambia toda la web. Modo oscuro automático según el sistema, sin fuentes ni librerías externas. Componentes comunes: tarjetas, botones (normal, principal al enviar y `peligro` en rojo), insignias de color por nivel, pestañas (`iniciarPestanas()` en `comun.js`) y avisos emergentes (`avisar()`). `mostrarMensaje()` saca un aviso emergente, salvo que se le pase `fijo = true` (por ejemplo, "Todavía no hay sesiones"). Los identificadores (`id`) de los elementos los usan los scripts: no se deben cambiar sin mirar el JavaScript.
 
 ### Conexión a Supabase (datos públicos)
 - Project URL: `https://ecmkodlfmxmwlncxxoik.supabase.co`
