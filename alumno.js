@@ -79,7 +79,11 @@ async function cargarTodo() {
 function pintarMes() {
   document.getElementById('titulo-mes').textContent = tituloMes(anio, mes);
   pintarCalendario(document.getElementById('calendario'), anio, mes, sesiones, {
-    etiqueta: (s) => misSesiones.has(s.id_sesion) ? 'inscrito' : (plazas.get(s.id_sesion) ?? 0) + ' plazas',
+    etiqueta: (s) => {
+      if (misSesiones.has(s.id_sesion)) return 'inscrito';
+      const libres = plazas.get(s.id_sesion) ?? 0;
+      return libres === 0 ? 'sin plazas' : libres + ' plazas';
+    },
     alElegir: (s) => { sesionElegida = s; pintarDetalle(); }
   });
 }
@@ -115,7 +119,8 @@ function pintarDetalle() {
   } else if (pasada) {
     acciones.textContent = 'Esta sesión ya ha empezado.';
   } else if (libres === 0) {
-    acciones.textContent = 'No quedan plazas (o aún no hay monitores asignados).';
+    acciones.textContent = 'No te puedes apuntar: la sesión está completa o todavía no tiene ningún monitor. ' +
+      'Cada monitor apuntado admite 5 alumnos, así que podrás inscribirte cuando un monitor se apunte a ella.';
   } else {
     acciones.appendChild(crearBoton('Apuntarme', apuntarme));
   }
@@ -131,8 +136,8 @@ async function apuntarme() {
     mostrarMensaje('mensaje-calendario', 'No se pudo apuntar: ' + texto, true);
     return;
   }
+  await cargarTodo(); // recarga el calendario y las plazas
   mostrarMensaje('mensaje-calendario', 'Te has apuntado a la sesión.', false);
-  await cargarTodo();
 }
 
 async function cancelarInscripcion() {
@@ -145,8 +150,8 @@ async function cancelarInscripcion() {
     mostrarMensaje('mensaje-calendario', 'No se pudo cancelar: ' + error.message, true);
     return;
   }
-  mostrarMensaje('mensaje-calendario', 'Inscripción cancelada.', false);
   await cargarTodo();
+  mostrarMensaje('mensaje-calendario', 'Inscripción cancelada.', false);
 }
 
 // PARTE 4: pedir material prestado (solo para sesiones en las que estoy inscrito)
@@ -210,7 +215,7 @@ async function cargarMisPrestamos() {
   }
   let hay = false;
   for (const inscripcion of data) {
-    for (const prestamo of inscripcion.prestamo_material) {
+    for (const prestamo of inscripcion.prestamo_material ?? []) {
       hay = true;
       const elemento = document.createElement('li');
       elemento.textContent = textoPieza(prestamo.material_escuela) + ' · ' + textoSesion(inscripcion.sesion) + ' ';
