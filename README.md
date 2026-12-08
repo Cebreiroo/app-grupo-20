@@ -4,7 +4,9 @@ Aplicación web para organizar sesiones de surf: horarios, playas, niveles, moni
 
 **Web publicada:** https://cebreiroo.github.io/app-grupo-20/
 
-Cualquiera puede ver la lista de sesiones. Para añadir o modificar datos hay que iniciar sesión con un usuario creado por el grupo (el registro libre está desactivado).
+Cualquiera puede ver la lista de sesiones. Al iniciar sesión, cada persona ve su página:
+- **Alumno** (cualquier correo, se registra solo y confirma su correo): calendario de las sesiones programadas por los monitores, apuntarse y desapuntarse, y pedir material prestado.
+- **Monitor** (correo acabado en `@monitor.surf.es`, cuenta creada por el grupo): apuntarse a las sesiones que quiera dar, crear y eliminar sesiones, y anotar el material que sale y vuelve al almacén.
 
 ## Grupo 20
 - David Bolaños Olveira
@@ -12,7 +14,7 @@ Cualquiera puede ver la lista de sesiones. Para añadir o modificar datos hay qu
 - Alexandre Cebreiro Vega
 
 ## Cómo está hecha
-- Página estática: `index.html`, `estilos.css` y `app.js`, sin compilación.
+- Páginas estáticas, sin compilación: `index.html`, `alumno.html` y `monitor.html`, con `estilos.css` y los scripts `comun.js`, `calendario.js`, `inicio.js`, `alumno.js` y `monitor.js`.
 - Base de datos y usuarios: Supabase, con `supabase-js` cargado desde un CDN.
 - Publicación: GitHub Pages, desde la rama `main`. Cada cambio fusionado en `main` se publica solo.
 - Migraciones SQL del modelo de datos en `supabase/migraciones/`.

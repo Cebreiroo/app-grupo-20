@@ -7,49 +7,42 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <h1>Sesiones de surf</h1>
-  <p>Grupo 20: horarios, playas y niveles de las sesiones.</p>
+  <header class="barra">
+    <h1>Sesiones de surf</h1>
+    <p>Grupo 20: horarios, playas y niveles de las sesiones.</p>
+  </header>
 
   <!-- PARTE 1: lista de sesiones (la puede ver cualquiera) -->
-  <h2>Sesiones</h2>
-  <div class="filtros">
-    <label>Nivel
-      <select id="filtro-nivel">
-        <option value="">Todos</option>
-        <option value="iniciacion">Iniciación</option>
-        <option value="medio">Medio</option>
-        <option value="avanzado">Avanzado</option>
-      </select>
-    </label>
-    <label>Playa <input type="text" id="filtro-playa" placeholder="Parte del nombre"></label>
-    <label>Fecha <input type="date" id="filtro-fecha"></label>
-    <button type="button" id="btn-limpiar-filtros">Quitar filtros</button>
-  </div>
-  <div class="tabla-scroll">
-    <table>
-      <thead>
-        <tr><th>Fecha</th><th>Hora</th><th>Playa</th><th>Nivel</th><th>Duración</th><th id="col-plazas" hidden>Plazas libres</th><th id="col-detalle" hidden>Detalle</th></tr>
-      </thead>
-      <tbody id="lista"></tbody>
-    </table>
-  </div>
-  <p id="mensaje-lista" class="mensaje"></p>
-
-  <!-- PARTE 1b: detalle de una sesión (solo con sesión iniciada) -->
-  <section id="detalle-sesion" hidden>
-    <h2>Detalle de la sesión</h2>
-    <p id="detalle-resumen"></p>
-    <h3>Monitores</h3>
-    <ul id="detalle-monitores"></ul>
-    <h3>Alumnos inscritos</h3>
-    <ul id="detalle-alumnos"></ul>
-    <button type="button" id="btn-cerrar-detalle">Cerrar detalle</button>
+  <section>
+    <h2>Próximas sesiones</h2>
+    <div class="filtros">
+      <label>Nivel
+        <select id="filtro-nivel">
+          <option value="">Todos</option>
+          <option value="iniciacion">Iniciación</option>
+          <option value="medio">Medio</option>
+          <option value="avanzado">Avanzado</option>
+        </select>
+      </label>
+      <label>Playa <input type="text" id="filtro-playa" placeholder="Parte del nombre"></label>
+      <label>Fecha <input type="date" id="filtro-fecha"></label>
+      <button type="button" id="btn-limpiar-filtros">Quitar filtros</button>
+    </div>
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr><th>Fecha</th><th>Hora</th><th>Playa</th><th>Nivel</th><th>Duración</th></tr>
+        </thead>
+        <tbody id="lista"></tbody>
+      </table>
+    </div>
+    <p id="mensaje-lista" class="mensaje"></p>
   </section>
 
-  <!-- PARTE 2: inicio de sesión (hace falta para añadir) -->
-  <section id="zona-login">
+  <!-- PARTE 2: iniciar sesión -->
+  <section>
     <h2>Iniciar sesión</h2>
-    <p>Para añadir sesiones hay que iniciar sesión con un usuario creado por el grupo.</p>
+    <p>Alumnos y monitores entran aquí. Verás la página que te corresponde.</p>
     <form id="form-login">
       <label>Correo <input type="email" id="correo" required autocomplete="username"></label>
       <label>Contraseña <input type="password" id="clave" required autocomplete="current-password"></label>
@@ -58,102 +51,20 @@
     <p id="mensaje-login" class="mensaje"></p>
   </section>
 
-  <!-- PARTE 3: formulario para añadir (solo con sesión iniciada) -->
-  <section id="zona-formulario" hidden>
-    <p>Sesión iniciada como <strong id="usuario"></strong>. <button id="btn-salir" type="button">Cerrar sesión</button></p>
-    <h2>Añadir una sesión</h2>
-    <form id="form-sesion">
-      <label>Fecha <input type="date" id="fecha" required></label>
-      <label>Hora de inicio <input type="time" id="hora" required></label>
-      <label>Playa <input type="text" id="playa" required></label>
-      <label>Nivel
-        <select id="nivel" required>
-          <option value="iniciacion">Iniciación</option>
-          <option value="medio">Medio</option>
-          <option value="avanzado">Avanzado</option>
-        </select>
-      </label>
-      <label>Duración (minutos) <input type="number" id="duracion" min="1" required></label>
-      <button type="submit">Añadir sesión</button>
+  <!-- PARTE 3: registro de alumnos -->
+  <section>
+    <h2>Soy alumno y no tengo cuenta</h2>
+    <p>Crea tu cuenta con tu correo y confírmalo desde el mensaje que te enviaremos. Las cuentas de monitor las crea el grupo.</p>
+    <form id="form-registro">
+      <label>Correo <input type="email" id="registro-correo" required autocomplete="email"></label>
+      <label>Contraseña (mínimo 8 caracteres) <input type="password" id="registro-clave" required minlength="8" autocomplete="new-password"></label>
+      <button type="submit">Crear cuenta</button>
     </form>
-    <p id="mensaje-form" class="mensaje"></p>
-  </section>
-
-  <!-- PARTE 3b: monitores (solo con sesión iniciada) -->
-  <section id="zona-monitores" hidden>
-    <h2>Añadir un monitor</h2>
-    <form id="form-monitor">
-      <label>DNI <input type="text" id="monitor-dni" required></label>
-      <label>Nombre <input type="text" id="monitor-nombre" required></label>
-      <label>Edad <input type="number" id="monitor-edad" min="16" max="120" required></label>
-      <label>Teléfono <input type="tel" id="monitor-telefono"></label>
-      <button type="submit">Añadir monitor</button>
-    </form>
-    <p id="mensaje-monitor" class="mensaje"></p>
-
-    <h2>Asignar un monitor a una sesión</h2>
-    <p>Cada sesión admite hasta 3 monitores.</p>
-    <form id="form-asignar">
-      <label>Sesión <select id="asignar-sesion" required></select></label>
-      <label>Monitor <select id="asignar-monitor" required></select></label>
-      <button type="submit">Asignar</button>
-    </form>
-    <p id="mensaje-asignar" class="mensaje"></p>
-  </section>
-
-  <!-- PARTE 3c: alumnos e inscripciones (solo con sesión iniciada) -->
-  <section id="zona-alumnos" hidden>
-    <h2>Añadir un alumno</h2>
-    <form id="form-alumno">
-      <label>DNI <input type="text" id="alumno-dni" required></label>
-      <label>Nombre <input type="text" id="alumno-nombre" required></label>
-      <label>Edad <input type="number" id="alumno-edad" min="0" max="120" required></label>
-      <label>Teléfono <input type="tel" id="alumno-telefono"></label>
-      <label>Nivel
-        <select id="alumno-nivel" required>
-          <option value="iniciacion">Iniciación</option>
-          <option value="medio">Medio</option>
-          <option value="avanzado">Avanzado</option>
-        </select>
-      </label>
-      <button type="submit">Añadir alumno</button>
-    </form>
-    <p id="mensaje-alumno" class="mensaje"></p>
-
-    <h2>Inscribir a un alumno en una sesión</h2>
-    <p>Cada monitor asignado a la sesión admite hasta 5 alumnos.</p>
-    <form id="form-inscribir">
-      <label>Alumno <select id="inscribir-alumno" required></select></label>
-      <label>Sesión <select id="inscribir-sesion" required></select></label>
-      <button type="submit">Inscribir</button>
-    </form>
-    <p id="mensaje-inscribir" class="mensaje"></p>
-  </section>
-
-  <!-- PARTE 3d: material de la escuela (solo con sesión iniciada) -->
-  <section id="zona-material" hidden>
-    <h2>Stock de material</h2>
-    <ul id="lista-material"></ul>
-    <form id="form-material">
-      <label>Tipo de material <input type="text" id="material-tipo" placeholder="Tabla, Neopreno..." required></label>
-      <label>Medida <input type="text" id="material-medida" placeholder="S, M, 7'0..." required></label>
-      <label>Unidades en stock <input type="number" id="material-stock" min="0" required></label>
-      <button type="submit">Añadir al stock</button>
-    </form>
-    <p id="mensaje-material" class="mensaje"></p>
-
-    <h2>Prestar material en una sesión</h2>
-    <p>Solo se puede prestar a alumnos inscritos, como máximo una tabla y un neopreno por alumno. El stock se comparte con las sesiones que coinciden en el tiempo (una sesión ocupa el material hasta 30 minutos después de acabar). Para devolverlo, usa el botón <strong>Devolver</strong> en el detalle de la sesión.</p>
-    <form id="form-prestar">
-      <label>Sesión <select id="prestar-sesion" required></select></label>
-      <label>Alumno inscrito <select id="prestar-alumno" required></select></label>
-      <label>Material (unidades libres en esa sesión) <select id="prestar-material" required></select></label>
-      <button type="submit">Prestar</button>
-    </form>
-    <p id="mensaje-prestar" class="mensaje"></p>
+    <p id="mensaje-registro" class="mensaje"></p>
   </section>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
-  <script src="app.js"></script>
+  <script src="comun.js"></script>
+  <script src="inicio.js"></script>
 </body>
 </html>
