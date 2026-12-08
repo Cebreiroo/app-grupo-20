@@ -1,6 +1,6 @@
-# app-grupo-20
+# Wavelog
 
-Aplicación web para organizar sesiones de surf: horarios, playas, niveles, monitores, alumnos inscritos y material de la escuela.
+**Wavelog** es una aplicación web para organizar sesiones de surf: horarios, playas, niveles, monitores, alumnos inscritos y material de la escuela.
 
 **Web publicada:** https://cebreiroo.github.io/app-grupo-20/
 
