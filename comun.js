@@ -133,6 +133,23 @@ function textoOpcional(valor) {
   return limpio === '' ? null : limpio;
 }
 
+// Cambia la contraseña del usuario que tiene la sesión iniciada. Lo usan las pestañas "Mi perfil".
+async function cambiarClave(evento, idCampo) {
+  evento.preventDefault();
+  const campo = document.getElementById(idCampo);
+  if (campo.value.length < 8) {
+    avisar('La contraseña debe tener al menos 8 caracteres.', true);
+    return;
+  }
+  const { error } = await cliente.auth.updateUser({ password: campo.value });
+  campo.value = '';
+  if (error) {
+    avisar('No se pudo cambiar la contraseña: ' + error.message, true);
+    return;
+  }
+  avisar('Contraseña cambiada.', false);
+}
+
 // Pestañas: cada botón .pestana (data-pestana="x") muestra el panel con id "pestana-x"
 function iniciarPestanas() {
   const botones = [...document.querySelectorAll('.pestana')];

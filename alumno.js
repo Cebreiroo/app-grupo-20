@@ -31,8 +31,53 @@ async function cargarFicha() {
   miAlumno = data;
   document.getElementById('zona-ficha').hidden = miAlumno !== null;
   document.getElementById('zona-principal').hidden = miAlumno === null;
-  if (miAlumno) await cargarTodo();
+  if (miAlumno) {
+    rellenarPerfil();
+    await cargarTodo();
+  }
 }
+
+// PARTE 1b: Mi perfil (corregir mis datos, cambiar la contraseña o borrar la cuenta)
+function rellenarPerfil() {
+  document.getElementById('perfil-dni').value = miAlumno.dni;
+  document.getElementById('perfil-nombre').value = miAlumno.nombre;
+  document.getElementById('perfil-edad').value = miAlumno.edad ?? '';
+  document.getElementById('perfil-telefono').value = miAlumno.telefono ?? '';
+  document.getElementById('perfil-nivel').value = miAlumno.nivel ?? 'iniciacion';
+}
+
+document.getElementById('form-perfil').addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  const { data, error } = await cliente.from('alumno').update({
+    nombre: document.getElementById('perfil-nombre').value.trim(),
+    edad: Number(document.getElementById('perfil-edad').value),
+    telefono: textoOpcional(document.getElementById('perfil-telefono').value),
+    nivel: document.getElementById('perfil-nivel').value
+  }).eq('dni', miAlumno.dni).select();
+  if (error || data.length === 0) {
+    mostrarMensaje('mensaje-perfil', 'No se pudo guardar: ' + (error ? error.message : 'no tienes permiso'), true);
+    return;
+  }
+  miAlumno = data[0];
+  avisar('Datos guardados.', false);
+});
+
+document.getElementById('form-clave').addEventListener('submit', (evento) => cambiarClave(evento, 'clave-nueva'));
+
+// Borrar la cuenta: la función eliminar_mi_cuenta de la base de datos borra mi ficha, mis
+// inscripciones, mis préstamos y mi usuario. Después se cierra la sesión y se vuelve al inicio.
+document.getElementById('btn-eliminar-cuenta').addEventListener('click', async () => {
+  const seguro = confirm('¿Eliminar tu cuenta y todos tus datos? Se borrarán tu ficha, tus inscripciones ' +
+    'y el material que habías pedido. No se puede deshacer.');
+  if (!seguro) return;
+  const { error } = await cliente.rpc('eliminar_mi_cuenta');
+  if (error) {
+    avisar('No se pudo eliminar la cuenta: ' + error.message, true);
+    return;
+  }
+  await cliente.auth.signOut({ scope: 'local' });
+  location.replace('index.html?cuenta=eliminada');
+});
 
 document.getElementById('form-ficha').addEventListener('submit', async (evento) => {
   evento.preventDefault();

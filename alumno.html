@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
   <title>Alumno - Sesiones de surf</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg?v=3">
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700&display=swap">
-  <link rel="stylesheet" href="estilos.css?v=3">
+  <link rel="stylesheet" href="estilos.css?v=4">
 </head>
 <body>
   <header class="barra barra-compacta">
     <div class="barra-interior">
       <div class="marca">
-        <img src="logo.svg?v=3" alt="" width="58" height="58">
+        <img src="logo.svg?v=4" alt="" width="58" height="58">
         <div>
           <h1>Sesiones de surf</h1>
           <p>Zona del alumno</p>
@@ -51,6 +51,7 @@
       <nav class="pestanas" aria-label="Secciones">
         <button type="button" class="pestana" data-pestana="calendario">Calendario</button>
         <button type="button" class="pestana" data-pestana="material">Mi material</button>
+        <button type="button" class="pestana" data-pestana="perfil">Mi perfil</button>
       </nav>
 
       <!-- Calendario de las sesiones que han programado los monitores -->
@@ -93,12 +94,49 @@
         <h3>Mi material</h3>
         <ul id="mis-prestamos"></ul>
       </section>
+
+      <!-- Mi perfil: corregir mis datos, cambiar la contraseña o borrar la cuenta -->
+      <section id="pestana-perfil" class="panel-pestana" hidden>
+        <h2>Mi perfil</h2>
+        <form id="form-perfil">
+          <label>DNI <input type="text" id="perfil-dni" disabled></label>
+          <label>Nombre <input type="text" id="perfil-nombre" required></label>
+          <label>Edad <input type="number" id="perfil-edad" min="0" max="120" required></label>
+          <label>Teléfono <input type="tel" id="perfil-telefono"></label>
+          <label>Nivel
+            <select id="perfil-nivel" required>
+              <option value="iniciacion">Iniciación</option>
+              <option value="medio">Medio</option>
+              <option value="avanzado">Avanzado</option>
+            </select>
+          </label>
+          <button type="submit">Guardar cambios</button>
+        </form>
+        <p id="mensaje-perfil" class="mensaje"></p>
+
+        <h3>Cambiar la contraseña</h3>
+        <form id="form-clave">
+          <label>Contraseña nueva (mínimo 8 caracteres) <input type="password" id="clave-nueva" required minlength="8" autocomplete="new-password"></label>
+          <button type="submit">Cambiar contraseña</button>
+        </form>
+
+        <h3>Eliminar mi cuenta</h3>
+        <p class="ayuda">Se borran tu ficha, tus inscripciones, el material que habías pedido y tu cuenta de acceso. No se puede deshacer. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
+        <button type="button" id="btn-eliminar-cuenta" class="peligro">Eliminar mi cuenta y mis datos</button>
+      </section>
     </div>
   </main>
 
+  <footer class="pie">
+    <div class="pie-interior">
+      <span>Grupo 20 · Sesiones de surf</span>
+      <a href="privacidad.html">Política de privacidad</a>
+    </div>
+  </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
-  <script src="comun.js?v=3"></script>
-  <script src="calendario.js?v=3"></script>
-  <script src="alumno.js?v=3"></script>
+  <script src="comun.js?v=4"></script>
+  <script src="calendario.js?v=4"></script>
+  <script src="alumno.js?v=4"></script>
 </body>
 </html>

@@ -1,0 +1,24 @@
+# Mantiene activo el proyecto de Supabase.
+# El plan gratuito pausa el proyecto tras una semana sin actividad; con esta tarea se hace una
+# consulta sencilla dos veces por semana. La consulta solo lee datos públicos (las sesiones), con la
+# publishable key, que no es secreta: por eso no hace falta guardar ningún secreto en GitHub.
+# Nota: GitHub desactiva las tareas programadas de un repositorio sin actividad durante 60 días;
+# si pasa, se reactiva desde la pestaña Actions o con cualquier cambio en el repositorio.
+name: Mantener Supabase activo
+
+on:
+  schedule:
+    - cron: "17 6 * * 1,4"   # lunes y jueves a las 06:17 UTC
+  workflow_dispatch:          # también se puede lanzar a mano desde la pestaña Actions
+
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consulta sencilla a Supabase
+        run: |
+          curl --fail --silent --show-error --max-time 30 \
+            "https://ecmkodlfmxmwlncxxoik.supabase.co/rest/v1/sesion?select=id_sesion&limit=1" \
+            -H "apikey: sb_publishable_ksICiDz4rmTde3bdbNZMeA_EvEI_Xz7"
+          echo
+          echo "Supabase ha respondido correctamente."
