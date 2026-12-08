@@ -131,6 +131,7 @@ function pintarSesiones() {
       ? crearBoton('Dejar de darla', () => dejarDeDarla(sesion))
       : crearBoton('Apuntarme', () => apuntarme(sesion)));
     acciones.appendChild(crearBoton('Alumnos', () => mostrarAlumnos(sesion)));
+    acciones.appendChild(crearBoton('Editar', () => abrirEdicion(sesion)));
     acciones.appendChild(crearBoton('Eliminar', () => eliminarSesion(sesion), 'peligro'));
     fila.appendChild(acciones);
     lista.appendChild(fila);
@@ -228,34 +229,81 @@ document.getElementById('btn-cerrar-detalle').addEventListener('click', () => {
   document.getElementById('detalle-sesion').hidden = true;
 });
 
-// PARTE 3: crear una sesión (y apuntarse a ella si se marca la casilla)
+// PARTE 3: crear una sesión, o varias repetidas cada semana (y apuntarse si se marca la casilla)
 document.getElementById('form-sesion').addEventListener('submit', async (evento) => {
   evento.preventDefault();
-  const { data, error } = await cliente.from('sesion').insert({
-    fecha: document.getElementById('fecha').value,
+  const semanas = Math.min(12, Math.max(1, Math.floor(Number(document.getElementById('semanas').value)) || 1));
+  const fecha = document.getElementById('fecha').value;
+  // Una fila por semana: la misma hora y playa, con la fecha 7 días después cada vez
+  const filas = Array.from({ length: semanas }, (_, i) => ({
+    fecha: sumarDias(fecha, 7 * i),
     hora_inicio: document.getElementById('hora').value,
     playa: document.getElementById('playa').value.trim(),
     nivel: document.getElementById('nivel').value,
     duracion: Number(document.getElementById('duracion').value)
-  }).select().single();
+  }));
+  const { data, error } = await cliente.from('sesion').insert(filas).select();
   if (error) {
     mostrarMensaje('mensaje-form', 'No se pudo crear: ' + error.message, true);
     return;
   }
   if (document.getElementById('darla').checked) {
-    const { error: errorImparte } = await cliente.from('imparte').insert({
-      id_sesion: data.id_sesion,
-      dni_monitor: miMonitor.dni_monitor
-    });
+    const { error: errorImparte } = await cliente.from('imparte').insert(
+      data.map((s) => ({ id_sesion: s.id_sesion, dni_monitor: miMonitor.dni_monitor })));
     if (errorImparte) {
       mostrarMensaje('mensaje-form', 'Sesión creada, pero no te has podido apuntar: ' + errorImparte.message, true);
       await cargarSesiones();
       return;
     }
   }
-  mostrarMensaje('mensaje-form', 'Sesión creada.', false);
+  mostrarMensaje('mensaje-form',
+    semanas === 1 ? 'Sesión creada.' : 'Se han creado ' + semanas + ' sesiones, una por semana.', false);
   evento.target.reset();
   document.getElementById('darla').checked = true;
+  await cargarSesiones();
+});
+
+// PARTE 3b: editar una sesión (fecha, hora, playa, nivel y duración)
+let sesionEnEdicion = null;
+
+function abrirEdicion(sesion) {
+  sesionEnEdicion = sesion;
+  document.getElementById('editar-fecha').value = sesion.fecha;
+  document.getElementById('editar-hora').value = sesion.hora_inicio.slice(0, 5);
+  document.getElementById('editar-playa').value = sesion.playa;
+  document.getElementById('editar-nivel').value = sesion.nivel ?? 'iniciacion';
+  document.getElementById('editar-duracion').value = sesion.duracion;
+  const panel = document.getElementById('panel-editar');
+  panel.hidden = false;
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+document.getElementById('btn-cancelar-edicion').addEventListener('click', () => {
+  document.getElementById('panel-editar').hidden = true;
+  sesionEnEdicion = null;
+});
+
+document.getElementById('form-editar').addEventListener('submit', async (evento) => {
+  evento.preventDefault();
+  const { data, error } = await cliente.from('sesion').update({
+    fecha: document.getElementById('editar-fecha').value,
+    hora_inicio: document.getElementById('editar-hora').value,
+    playa: document.getElementById('editar-playa').value.trim(),
+    nivel: document.getElementById('editar-nivel').value,
+    duracion: Number(document.getElementById('editar-duracion').value)
+  }).eq('id_sesion', sesionEnEdicion.id_sesion).select();
+  if (error) {
+    // Si el nuevo horario dejaría sin material a otras sesiones, el mensaje lo da la base de datos
+    mostrarMensaje('mensaje-lista', 'No se pudo guardar: ' + error.message, true);
+    return;
+  }
+  if (data.length === 0) {
+    mostrarMensaje('mensaje-lista', 'No se pudo guardar: la sesión ya no existe.', true);
+    return;
+  }
+  document.getElementById('panel-editar').hidden = true;
+  sesionEnEdicion = null;
+  mostrarMensaje('mensaje-lista', 'Sesión actualizada.', false);
   await cargarSesiones();
 });
 

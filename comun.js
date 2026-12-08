@@ -133,6 +133,13 @@ function textoOpcional(valor) {
   return limpio === '' ? null : limpio;
 }
 
+// "2026-12-11" + 7 días = "2026-12-18". Se calcula en UTC para que el cambio de hora no afecte.
+function sumarDias(fecha, dias) {
+  const d = new Date(fecha + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() + dias);
+  return d.toISOString().slice(0, 10);
+}
+
 // Cambia la contraseña del usuario que tiene la sesión iniciada. Lo usan las pestañas "Mi perfil".
 async function cambiarClave(evento, idCampo) {
   evento.preventDefault();
