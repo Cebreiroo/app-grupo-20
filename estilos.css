@@ -314,6 +314,11 @@ li { margin: 0.35rem 0; }
 .leyenda i.l-medio { border-left-color: #c77d00; }
 .leyenda i.l-avanzado { border-left-color: var(--rojo); }
 
+/* Nombre de la playa convertido en enlace al punto de encuentro */
+.enlace-playa { color: var(--oceano); font-weight: 800; text-decoration: underline dotted; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.enlace-playa::after { content: " \2197\FE0E"; font-size: 0.85em; }
+.enlace-playa:hover { color: var(--oceano-oscuro); text-decoration-style: solid; }
+
 /* Pie de página y enlaces */
 .pie { border-top: 1px solid var(--borde); margin-top: 1.5rem; padding: 1.2rem 1rem 2rem; color: var(--texto-suave); font-size: 0.95rem; }
 .pie-interior { max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
