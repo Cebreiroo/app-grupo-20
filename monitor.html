@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
   <title>Monitor - Wavelog</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg?v=6">
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700&display=swap">
-  <link rel="stylesheet" href="estilos.css?v=7">
+  <link rel="stylesheet" href="estilos.css?v=8">
 </head>
 <body>
   <header class="barra barra-compacta">
     <div class="barra-interior">
       <div class="marca">
-        <img src="logo.svg?v=6" alt="" width="58" height="58">
+        <img src="logo.svg?v=8" alt="" width="58" height="58">
         <div>
           <h1>Wavelog</h1>
           <p>Zona del monitor</p>
@@ -76,6 +76,7 @@
             <label>Fecha <input type="date" id="editar-fecha" required></label>
             <label>Hora de inicio <input type="time" id="editar-hora" required></label>
             <label>Playa <input type="text" id="editar-playa" required></label>
+            <label>Enlace del punto de encuentro (opcional, vacío = sin enlace) <input type="url" id="editar-punto" placeholder="https://maps.app.goo.gl/..." maxlength="500"></label>
             <label>Nivel
               <select id="editar-nivel" required>
                 <option value="iniciacion">Iniciación</option>
@@ -100,6 +101,8 @@
           <label>Fecha <input type="date" id="fecha" required></label>
           <label>Hora de inicio <input type="time" id="hora" required></label>
           <label>Playa <input type="text" id="playa" required></label>
+          <label>Enlace del punto de encuentro (opcional) <input type="url" id="punto-encuentro" placeholder="https://maps.app.goo.gl/..." maxlength="500"></label>
+          <p class="ayuda">Pega el enlace del mapa (por ejemplo, de Google Maps) del lugar donde quedáis. Los alumnos lo abren pulsando el nombre de la playa. Debe empezar por https://</p>
           <label>Nivel
             <select id="nivel" required>
               <option value="iniciacion">Iniciación</option>
@@ -176,7 +179,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
-  <script src="comun.js?v=7"></script>
-  <script src="monitor.js?v=7"></script>
+  <script src="comun.js?v=8"></script>
+  <script src="monitor.js?v=8"></script>
 </body>
 </html>

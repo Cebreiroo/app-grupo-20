@@ -31,7 +31,7 @@ El modelo entidad-relación original está en `docs/modelo-er.png`. Nombres en e
 |---|---|---|
 | `alumno` | `dni` | Datos del alumno (nombre, edad, teléfono, nivel, `email` para enlazarlo con su cuenta) |
 | `monitor` | `dni_monitor` | Datos del monitor (nombre, edad, teléfono, `email` para enlazarlo con su cuenta) |
-| `sesion` | `id_sesion` | Fecha, hora de inicio, playa, nivel y duración |
+| `sesion` | `id_sesion` | Fecha, hora de inicio, playa, nivel, duración y un enlace opcional al punto de encuentro (`punto_encuentro`) |
 | `inscripcion` | (`dni_alumno`, `id_sesion`) | Resuelve la N:M alumno–sesión |
 | `imparte` | (`id_sesion`, `dni_monitor`) | Resuelve la N:M monitor–sesión |
 | `material_escuela` | `id_material` | Catálogo de material con su stock total: una fila por tipo y medida (`tipo_material`, `medida`, `stock`; único por tipo y medida) |
@@ -54,6 +54,11 @@ El modelo entidad-relación original está en `docs/modelo-er.png`. Nombres en e
 - **Cambiar el horario de una sesión:** el trigger `sesion_cambio_horario` rechaza el cambio si el material prestado dejara de alcanzar al coincidir con otras sesiones.
 - **Editar y repetir sesiones (monitores):** botón **Editar** en la tabla de sesiones (fecha, hora, playa, nivel y duración) y, al crear, el campo "Repetir cada semana durante N semanas" (de 1 a 12) crea N sesiones iguales, una por semana (`sumarDias()` en `comun.js`).
 - **Mantener Supabase activo:** `.github/workflows/mantener-activo.yml` hace una consulta pública los lunes y los jueves para que el plan gratuito no pause el proyecto. GitHub desactiva las tareas programadas tras 60 días sin actividad en el repo.
+
+## Punto de encuentro (migración `007_punto_encuentro.sql`)
+- Al crear o editar una sesión, el monitor puede pegar un **enlace al punto de encuentro** (por ejemplo, de Google Maps). Se guarda en `sesion.punto_encuentro` y es opcional; si se crea una sesión repetida cada semana, todas llevan el mismo enlace.
+- El **nombre de la playa se convierte en un enlace** que se abre en otra pestaña, en el detalle de la sesión del alumno, en la tabla del monitor y en la lista pública del inicio. Sin enlace, la playa se ve como texto.
+- **Seguridad:** solo se admiten direcciones `https://`, sin espacios y de menos de 500 caracteres. Lo comprueban la base de datos (`check` de la columna) y la web (`urlSegura()` en `comun.js`), para que nadie pueda guardar o pintar algo como `javascript:...`. Los enlaces se abren con `rel="noopener noreferrer"`.
 
 ## Reglas de negocio
 Niveles `iniciacion`, `medio` o `avanzado`; máximo 3 monitores por sesión y 5 alumnos por monitor.

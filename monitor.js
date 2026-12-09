@@ -115,7 +115,7 @@ function pintarSesiones() {
     }
 
     const fila = document.createElement('tr');
-    for (const contenido of [formatoFecha(sesion.fecha), sesion.hora_inicio.slice(0, 5), sesion.playa,
+    for (const contenido of [formatoFecha(sesion.fecha), sesion.hora_inicio.slice(0, 5), crearEnlacePlaya(sesion),
       crearInsigniaNivel(sesion.nivel), sesion.duracion + ' min', monitores,
       inscritos + ' inscritos · ' + libres + ' libres']) {
       const celda = document.createElement('td');
@@ -229,16 +229,33 @@ document.getElementById('btn-cerrar-detalle').addEventListener('click', () => {
   document.getElementById('detalle-sesion').hidden = true;
 });
 
+// Lee el enlace del punto de encuentro de un campo. Vacío = sin enlace (null). Solo vale https://.
+function leerEnlace(idCampo) {
+  const texto = document.getElementById(idCampo).value.trim();
+  if (texto === '') return { valor: null };
+  const seguro = urlSegura(texto);
+  if (!seguro || seguro.length > 500) {
+    return { error: 'El enlace del punto de encuentro debe empezar por https:// (por ejemplo, un enlace de Google Maps).' };
+  }
+  return { valor: seguro };
+}
+
 // PARTE 3: crear una sesión, o varias repetidas cada semana (y apuntarse si se marca la casilla)
 document.getElementById('form-sesion').addEventListener('submit', async (evento) => {
   evento.preventDefault();
+  const enlace = leerEnlace('punto-encuentro');
+  if (enlace.error) {
+    mostrarMensaje('mensaje-form', enlace.error, true);
+    return;
+  }
   const semanas = Math.min(12, Math.max(1, Math.floor(Number(document.getElementById('semanas').value)) || 1));
   const fecha = document.getElementById('fecha').value;
-  // Una fila por semana: la misma hora y playa, con la fecha 7 días después cada vez
+  // Una fila por semana: la misma hora, playa y punto de encuentro, con la fecha 7 días después cada vez
   const filas = Array.from({ length: semanas }, (_, i) => ({
     fecha: sumarDias(fecha, 7 * i),
     hora_inicio: document.getElementById('hora').value,
     playa: document.getElementById('playa').value.trim(),
+    punto_encuentro: enlace.valor,
     nivel: document.getElementById('nivel').value,
     duracion: Number(document.getElementById('duracion').value)
   }));
@@ -271,6 +288,7 @@ function abrirEdicion(sesion) {
   document.getElementById('editar-fecha').value = sesion.fecha;
   document.getElementById('editar-hora').value = sesion.hora_inicio.slice(0, 5);
   document.getElementById('editar-playa').value = sesion.playa;
+  document.getElementById('editar-punto').value = sesion.punto_encuentro ?? '';
   document.getElementById('editar-nivel').value = sesion.nivel ?? 'iniciacion';
   document.getElementById('editar-duracion').value = sesion.duracion;
   const panel = document.getElementById('panel-editar');
@@ -285,10 +303,16 @@ document.getElementById('btn-cancelar-edicion').addEventListener('click', () => 
 
 document.getElementById('form-editar').addEventListener('submit', async (evento) => {
   evento.preventDefault();
+  const enlace = leerEnlace('editar-punto');
+  if (enlace.error) {
+    mostrarMensaje('mensaje-lista', enlace.error, true);
+    return;
+  }
   const { data, error } = await cliente.from('sesion').update({
     fecha: document.getElementById('editar-fecha').value,
     hora_inicio: document.getElementById('editar-hora').value,
     playa: document.getElementById('editar-playa').value.trim(),
+    punto_encuentro: enlace.valor,
     nivel: document.getElementById('editar-nivel').value,
     duracion: Number(document.getElementById('editar-duracion').value)
   }).eq('id_sesion', sesionEnEdicion.id_sesion).select();

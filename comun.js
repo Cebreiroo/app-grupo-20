@@ -134,6 +134,32 @@ function textoSesion(sesion) {
   return formatoFecha(sesion.fecha) + ' · ' + sesion.hora_inicio.slice(0, 5) + ' · ' + sesion.playa;
 }
 
+// Devuelve el enlace si es una dirección https:// válida; si no, null. Así nunca se pinta como
+// enlace algo como "javascript:..." que se ejecutaría al pulsarlo. (La base de datos también lo comprueba.)
+function urlSegura(valor) {
+  if (!valor) return null;
+  try {
+    const url = new URL(valor);
+    return url.protocol === 'https:' ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+// El nombre de la playa. Si la sesión tiene punto de encuentro, es un enlace que lo abre en otra pestaña.
+function crearEnlacePlaya(sesion) {
+  const direccion = urlSegura(sesion.punto_encuentro);
+  if (!direccion) return document.createTextNode(sesion.playa);
+  const enlace = document.createElement('a');
+  enlace.href = direccion;
+  enlace.target = '_blank';
+  enlace.rel = 'noopener noreferrer'; // la página abierta no puede controlar esta
+  enlace.className = 'enlace-playa';
+  enlace.textContent = sesion.playa; // textContent evita que se cuele HTML en la página
+  enlace.title = 'Ver el punto de encuentro en el mapa';
+  return enlace;
+}
+
 // Crea un botón que ejecuta una acción al pulsarlo. "variante" puede ser 'peligro' (rojo).
 function crearBoton(texto, accion, variante) {
   const boton = document.createElement('button');

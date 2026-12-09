@@ -48,7 +48,7 @@ function pintarSesiones() {
 
   for (const sesion of sesiones) {
     const fila = document.createElement('tr');
-    for (const contenido of [formatoFecha(sesion.fecha), sesion.hora_inicio.slice(0, 5), sesion.playa,
+    for (const contenido of [formatoFecha(sesion.fecha), sesion.hora_inicio.slice(0, 5), crearEnlacePlaya(sesion),
       crearInsigniaNivel(sesion.nivel), sesion.duracion + ' min']) {
       const celda = document.createElement('td');
       celda.append(contenido); // append con texto no interpreta HTML: es seguro

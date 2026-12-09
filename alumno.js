@@ -165,9 +165,14 @@ function pintarDetalle() {
   const inscrito = misSesiones.has(s.id_sesion);
   const pasada = new Date(s.fecha + 'T' + s.hora_inicio) < new Date();
 
-  document.getElementById('detalle-resumen').textContent =
-    textoSesion(s) + ' · nivel ' + (NOMBRES_NIVEL[s.nivel] ?? '-') + ' · ' + s.duracion + ' min · ' +
-    libres + ' plazas libres';
+  // El nombre de la playa es un enlace al punto de encuentro cuando el monitor lo ha indicado
+  document.getElementById('detalle-resumen').replaceChildren(
+    formatoFecha(s.fecha) + ' · ' + s.hora_inicio.slice(0, 5) + ' · ',
+    crearEnlacePlaya(s),
+    ' · nivel ' + (NOMBRES_NIVEL[s.nivel] ?? '-') + ' · ' + s.duracion + ' min · ' + libres + ' plazas libres');
+  document.getElementById('detalle-encuentro').textContent = urlSegura(s.punto_encuentro)
+    ? 'Pulsa el nombre de la playa para ver en el mapa el punto de encuentro.'
+    : 'El monitor todavía no ha indicado el punto de encuentro de esta sesión.';
 
   const acciones = document.getElementById('detalle-acciones');
   acciones.replaceChildren();
